@@ -6,105 +6,304 @@
         "rule": {
           "interval": [
             {
+              "field": "days",
               "triggerAtHour": 9
             }
           ]
         }
       },
-      "id": "83614df4-c733-4b7d-9d96-8daa9811ea32",
+      "id": "d9e9077d-5d5a-4b08-afb6-ab927f8746bc",
       "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         640,
-        128
+        200
       ]
     },
     {
       "parameters": {
-        "jsCode": "// ================= SERIES CONFIG =================\n// Everything series-specific lives here. To add a series, copy one block in\n// SERIES, give it a new `key`, and fill in the fields. Set active:false to pause.\n// Any GLOBAL value can be overridden per series (e.g. model, duration, sheet_tab).\n// `characters` is pasted word for word into every video prompt: keep it exact.\n// `pillars` (optional) rotates one focus per day, e.g. beauty / tech.\n\nconst GLOBAL = {\n  sheet_id: '119Is7_eJI5Frd_nSeH9bxr9s7J9rF4RrTFAOGsjo_UM', // Google Sheet ID\n  sheet_tab: 'videos',          // tab with the columns listed in the sticky note\n  model: 'auto',                // Higgsfield video model id; 'auto' = Higgsfield default\n  aspect_ratio: '9:16',\n  duration: 8,                  // seconds per generated clip\n  max_render_checks: 20,        // x 90s wait = ~30 min before marking timeout\n  auto_publish: false,          // false = stop at \"ready for review\" in the sheet\n  videos_per_run: 1,\n  pillars: [],\n  prompt_rules: '',\n};\n\nconst SERIES = [\n  {\n    key: 'zoa',\n    name: 'Zoa Blake',\n    active: true,\n    tiktok_account_id: 'REPLACE_WITH_BLOTATO_ACCOUNT_ID',\n    // Bible target is 30-45s. One generation is a single short clip, so this\n    // pipeline makes one B-roll shot per day until multi-shot stitching is added.\n    duration: 8,\n    premise: `Zoa Blake is a 20-year-old beauty and lifestyle creator who actually understands tech and AI. Warm, natural, girl-next-door with a cool tech edge. She never performs being AI or announces it; disclosure lives in the platform AI label. Content filters a real life: real routines, real products, honest education, no fake results.`,\n    characters: `Zoa Blake, a 20-year-old woman, medium olive skin with real skin texture and visible pores, soft oval face, warm dark brown eyes, natural lashes, relatively straight brows with a soft low arch sitting low and relaxed, natural nose, natural full lips, small beauty mark on her left cheek below the eye, rich brunette dark brown hair with subtle warm dimension worn down or in a low ponytail, no-makeup makeup with tinted moisturizer look, soft blush, lip gloss and mascara, small silver hoop earrings, average healthy believable build, photorealistic phone-camera realism.`,\n    pillars: [\n      { name: 'beauty', focus: 'Beauty and lifestyle: routine breakdowns, product reach-fors, label literacy.', wardrobe: 'soft neutrals, white tee, knit sweater or casual at-home set' },\n      { name: 'tech', focus: 'Tech and AI: app and AI-tool audits, prompt tricks.', wardrobe: 'black or charcoal top, minimal streetwear, headphones around neck or on desk' },\n    ],\n    visual_style: `Warm neutrals, beige walls, soft whites; black and charcoal for tech posts; one signature accent color in props. Natural window light at the vanity, soft lamp light at the desk, 2 to 3 light sources, plausible windows only. Phone-camera realism, slight handheld, vertical 9:16.`,\n    idea_rules: `Visual-led B-roll with Zoa voiceover narration and a text overlay hook. No sustained on-camera talking or lip-sync; a short spoken hook only where the episode calls for it. Avoid: fake results, pretending she used a product on her own skin, undisclosed ads, medical claims, real people. Say \"ya girl\", never \"AI girl\".`,\n    prompt_rules: `No mirrors. No logos or readable brand names. No lip-sync or sustained talking to camera. Plausible windows only. Phone-camera realism with slight handheld movement. Leave clean space for a text overlay added in editing.`,\n    sound_style: `Warm young woman's voiceover, conversational bestie tone, natural pace, never robotic. Soft lo-fi or acoustic bed at low volume. Quiet natural room ambience.`,\n    hashtags: '#zoablake #beautytok #skincare #aitips',\n  },\n  {\n    key: 'puddles',\n    name: 'The Puddles',\n    active: true,\n    tiktok_account_id: 'REPLACE_WITH_BLOTATO_ACCOUNT_ID',\n    duration: 8, // one morph clip; YouTube long-form (8-15 min) is out of scope here\n    premise: `Original jelly puddle characters who pull themselves together, morph to explain trending topics and everyday concepts, then melt back down. Deadpan, sleepy, unbothered humor: a bored little king explaining the world while slowly melting under pressure.`,\n    characters: `Lead Puddle: a soft aqua turquoise glossy slightly translucent jelly character, deeper teal in the drips and puddle base, tall rounded rectangle body like a bar of soap or melting popsicle, head and body one block with the top sagging, bottom melting into about six drips with a central stem into an oval puddle base like a goblet, no legs, large round white eyes close together with heavy half-closed lids and small dark brown pupils looking sideways, thick dark brown arched brows, small round nose, flat downturned mouth, thin noodle arms with four-fingered hands, small orange crown with black ball tips tilted off-center on his head, red watch with white face on his left wrist, sleepy deadpan unbothered expression, glossy 3D render with soft studio lighting.`,\n    // Supporting cast (coral pink, lemon yellow, lavender puddles) is left out until\n    // their colors and accessories are confirmed. Add their descriptions here when ready.\n    visual_style: `Saturated candy colors on clean pastel or plain studio backgrounds, aqua turquoise lead always the color anchor. Soft glossy 3D studio light, wet specular highlights on jelly surfaces, gentle shadows. Locked-off or slow push-in camera, morph centered in frame with room to stretch and reshape.`,\n    idea_rules: `The morph is the signature: the body wobbles, stretches and reshapes into a costume, prop, archetype, chart or scene, holds the gag, then snaps or melts back. Recurring bits: checking his red watch while melting, crown slipping as he sags. Morph into archetypes (the influencer, the day trader, the tech CEO, the news anchor), never identifiable real people. No logos, no real news footage, no words put in real people's mouths.`,\n    prompt_rules: `Lead Puddle only, centered. Structure: pulled together, wobble and morph, hold the gag, melt or snap back. Wet squelch, wobble and drip sound effects on the morph. No real people, no logos, no on-screen text.`,\n    sound_style: `Deadpan dry voiceover, low energy, unbothered, comedic pauses while melting. Wet squelch, wobble and drip effects on every morph. Light playful music under the narration, never overpowering it.`,\n    hashtags: '#thepuddles #explained #jelly #morph',\n  },\n  // {\n  //   key: 'new_series', name: 'New Series', active: false,\n  //   tiktok_account_id: '...', premise: '...', characters: '...',\n  //   visual_style: '...', idea_rules: '...', prompt_rules: '...',\n  //   sound_style: '...', hashtags: '#newseries',\n  // },\n];\n\n// Rotate pillars one per day so no audience waits more than a day.\nconst day = Math.floor(Date.now() / 86400000);\nconst out = [];\nfor (const s of SERIES.filter(s => s.active)) {\n  const cfg = { ...GLOBAL, ...s };\n  const p = cfg.pillars.length ? cfg.pillars[day % cfg.pillars.length] : null;\n  cfg.pillar = p ? p.name : '';\n  cfg.today_focus = p ? `${p.focus} Wardrobe: ${p.wardrobe}.` : 'Any episode that fits the series.';\n  delete cfg.pillars;\n  for (let n = 0; n < cfg.videos_per_run; n++) out.push({ json: cfg });\n}\nreturn out;\n"
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
       },
-      "id": "83a59a7b-7cb2-4047-94c1-ebed91d834ce",
+      "id": "a33852c9-3deb-4838-8349-36b312a9843d",
+      "name": "Hourly Resume Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "46b3bd2f-d62f-4444-a504-30d0ac614054",
+      "name": "Resume Now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        640,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "132815f7-b9f5-4542-8acb-10f9c0319c5d",
+              "name": "resume",
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "903a2219-4c13-4641-bb4f-cbbba068d223",
+      "name": "Resume Mode",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        860,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ================= SERIES CONFIG =================\n// Everything series-specific lives here. To add a series, copy one block in\n// SERIES, give it a new `key`, and fill in the fields. Set active:false to pause.\n// Any GLOBAL value can be overridden per series (e.g. model, duration, sheet_tab).\n// `characters` is pasted word for word into every video prompt: keep it exact.\n// `pillars` (optional) rotates one focus per day, e.g. beauty / tech.\n\nconst GLOBAL = {\n  sheet_id: '119Is7_eJI5Frd_nSeH9bxr9s7J9rF4RrTFAOGsjo_UM', // Google Sheet ID\n  sheet_tab: 'videos',          // tab with the columns listed in the sticky note\n  model: 'auto',                // Higgsfield video model id; 'auto' = Higgsfield default\n  aspect_ratio: '9:16',\n  duration: 8,                  // seconds per generated clip\n  max_render_checks: 20,        // x 90s wait = ~30 min before marking timeout\n  max_generate_attempts: 2,     // re-submit a failed render once (never for nsfw / ip blocks)\n  resume_after_minutes: 60,     // unfinished rows older than this get resumed\n  auto_publish: false,          // false = stop at \"ready for review\" in the sheet\n  videos_per_run: 1,             // episodes started per day\n  idea_source: 'generate',      // 'generate' = Claude writes the idea; 'linear' = take approved Linear issues\n  max_scene_seconds: 15,        // longest single render; longer episodes are split into scenes\n  image_refs: [],               // Higgsfield media IDs of character reference images (keeps the face consistent)\n  audio_refs: [],               // Higgsfield media IDs of a locked voice reference\n  pillars: [],\n  prompt_rules: '',\n};\n\nconst SERIES = [\n  {\n    key: 'zoa',\n    name: 'Zoa Blake',\n    active: true,\n    tiktok_account_id: 'REPLACE_WITH_BLOTATO_ACCOUNT_ID',\n    duration: 30,                 // target episode length; the planner splits it into scenes\n    idea_source: 'linear',\n    linear_project: 'Zoa Pipeline',\n    linear_ready_labels: ['Zoa: Approved', 'Zoa: Prompt Drafted'],   // picked up for rendering\n    linear_skip_labels: ['needs-ness-input', 'Zoa: Storyboard Ready', 'Zoa: Generated', 'Zoa: Ready to Post', 'PAUSE-ALL'],\n    linear_publish_label: 'zoa:post',                                 // only Vanessa applies it; required to auto-publish\n    linear_done_label_id: '8e545659-26bb-466e-ad78-4fa77b7bf707',     // \"Zoa: Generated\", added when all scenes render\n    audio_refs: ['4cf3c422-c4fa-4c89-a80d-4b3baa2bb53e'],             // locked Zoa voice (from NES-497)\n    image_refs: [],                                                   // TODO: media ID of an approved Zoa reference image\n    premise: `Zoa Blake is a 20-year-old beauty and lifestyle creator who actually understands tech and AI. Warm, natural, girl-next-door with a cool tech edge. She never performs being AI or announces it; disclosure lives in the platform AI label. Content filters a real life: real routines, real products, honest education, no fake results.`,\n    characters: `Zoa Blake, a 20-year-old woman, medium olive skin with real skin texture and visible pores, soft oval face, warm dark brown eyes, natural lashes, relatively straight brows with a soft low arch sitting low and relaxed, natural nose, natural full lips, small beauty mark on her left cheek below the eye, rich brunette dark brown hair with subtle warm dimension worn down or in a low ponytail, no-makeup makeup with tinted moisturizer look, soft blush, lip gloss and mascara, small silver hoop earrings, average healthy believable build, photorealistic phone-camera realism.`,\n    pillars: [\n      { name: 'beauty', focus: 'Beauty and lifestyle: routine breakdowns, product reach-fors, label literacy.', wardrobe: 'soft neutrals, white tee, knit sweater or casual at-home set' },\n      { name: 'tech', focus: 'Tech and AI: app and AI-tool audits, prompt tricks.', wardrobe: 'black or charcoal top, minimal streetwear, headphones around neck or on desk' },\n    ],\n    visual_style: `Warm neutrals, beige walls, soft whites; black and charcoal for tech posts; one signature accent color in props. Natural window light at the vanity, soft lamp light at the desk, 2 to 3 light sources, plausible windows only. Phone-camera realism, slight handheld, vertical 9:16.`,\n    idea_rules: `Visual-led B-roll with Zoa voiceover narration and a text overlay hook. No sustained on-camera talking or lip-sync; a short spoken hook only where the episode calls for it. Avoid: fake results, pretending she used a product on her own skin, undisclosed ads, medical claims, real people. Say \"ya girl\", never \"AI girl\".`,\n    prompt_rules: `No mirrors. No logos or readable brand names. No lip-sync or sustained talking to camera. Plausible windows only. Phone-camera realism with slight handheld movement. Leave clean space for a text overlay added in editing.`,\n    sound_style: `Warm young woman's voiceover, conversational bestie tone, natural pace, never robotic. Soft lo-fi or acoustic bed at low volume. Quiet natural room ambience.`,\n    hashtags: '#zoablake #beautytok #skincare #aitips',\n  },\n  {\n    key: 'puddles',\n    name: 'The Puddles',\n    active: true,\n    tiktok_account_id: 'REPLACE_WITH_BLOTATO_ACCOUNT_ID',\n    duration: 8,                  // one morph clip per episode\n    premise: `Original jelly puddle characters who pull themselves together, morph to explain trending topics and everyday concepts, then melt back down. Deadpan, sleepy, unbothered humor: a bored little king explaining the world while slowly melting under pressure.`,\n    characters: `Lead Puddle: a soft aqua turquoise glossy slightly translucent jelly character, deeper teal in the drips and puddle base, tall rounded rectangle body like a bar of soap or melting popsicle, head and body one block with the top sagging, bottom melting into about six drips with a central stem into an oval puddle base like a goblet, no legs, large round white eyes close together with heavy half-closed lids and small dark brown pupils looking sideways, thick dark brown arched brows, small round nose, flat downturned mouth, thin noodle arms with four-fingered hands, small orange crown with black ball tips tilted off-center on his head, red watch with white face on his left wrist, sleepy deadpan unbothered expression, glossy 3D render with soft studio lighting.`,\n    // Supporting cast (coral pink, lemon yellow, lavender puddles) is left out until\n    // their colors and accessories are confirmed. Add their descriptions here when ready.\n    visual_style: `Saturated candy colors on clean pastel or plain studio backgrounds, aqua turquoise lead always the color anchor. Soft glossy 3D studio light, wet specular highlights on jelly surfaces, gentle shadows. Locked-off or slow push-in camera, morph centered in frame with room to stretch and reshape.`,\n    idea_rules: `The morph is the signature: the body wobbles, stretches and reshapes into a costume, prop, archetype, chart or scene, holds the gag, then snaps or melts back. Recurring bits: checking his red watch while melting, crown slipping as he sags. Morph into archetypes (the influencer, the day trader, the tech CEO, the news anchor), never identifiable real people. No logos, no real news footage, no words put in real people's mouths.`,\n    prompt_rules: `Lead Puddle only, centered. Structure: pulled together, wobble and morph, hold the gag, melt or snap back. Wet squelch, wobble and drip sound effects on the morph. No real people, no logos, no on-screen text.`,\n    sound_style: `Deadpan dry voiceover, low energy, unbothered, comedic pauses while melting. Wet squelch, wobble and drip effects on every morph. Light playful music under the narration, never overpowering it.`,\n    hashtags: '#thepuddles #explained #jelly #morph',\n  },\n  // {\n  //   key: 'new_series', name: 'New Series', active: false,\n  //   tiktok_account_id: '...', premise: '...', characters: '...',\n  //   visual_style: '...', idea_rules: '...', prompt_rules: '...',\n  //   sound_style: '...', hashtags: '#newseries',\n  // },\n];\n\n// ---------- below here is plumbing, no need to edit ----------\nconst day = Math.floor(Date.now() / 86400000);\nconst stamp = new Date().toISOString();\nconst configs = SERIES.filter(s => s.active).map(s => {\n  const cfg = { ...GLOBAL, ...s };\n  const p = cfg.pillars.length ? cfg.pillars[day % cfg.pillars.length] : null;\n  cfg.pillar = p ? p.name : '';\n  cfg.today_focus = p ? `${p.focus} Wardrobe: ${p.wardrobe}.` : 'Any episode that fits the series.';\n  return cfg;\n});\n\n// Resume mode: hand the configs to the resume branch, one item per sheet.\nconst first = $input.first();\nif (first && first.json && first.json.resume) {\n  const sheets = {};\n  for (const c of configs) {\n    const k = `${c.sheet_id}|${c.sheet_tab}`;\n    sheets[k] = sheets[k] || { resume: true, sheet_id: c.sheet_id, sheet_tab: c.sheet_tab, configs: {} };\n    sheets[k].configs[c.key] = c;\n  }\n  return Object.values(sheets).map(json => ({ json }));\n}\n\n// Normal mode. Linear series: one item that fetches approved issues.\n// Generated series: one new episode per videos_per_run.\nconst LINEAR_QUERY = `query Ideas($project: String!, $labels: [String!]) {\n  issues(first: 50, filter: { project: { name: { eq: $project } }, labels: { some: { name: { in: $labels } } }, state: { type: { nin: [\"completed\", \"canceled\"] } } }) {\n    nodes { id identifier title description url createdAt labels { nodes { id name } } }\n  }\n  paused: issues(first: 1, filter: { labels: { some: { name: { eq: \"PAUSE-ALL\" } } }, state: { type: { nin: [\"completed\", \"canceled\"] } } }) {\n    nodes { identifier }\n  }\n}`;\nconst out = [];\nfor (const c of configs) {\n  if (c.idea_source === 'linear') {\n    out.push({ json: { ...c, fetch_linear: true,\n      linear_body: JSON.stringify({ query: LINEAR_QUERY, variables: { project: c.linear_project, labels: c.linear_ready_labels } }) } });\n    continue;\n  }\n  for (let n = 0; n < c.videos_per_run; n++) {\n    out.push({ json: {\n      ...c,\n      id: `${c.key}-${stamp.replace(/[-:.TZ]/g, '').slice(0, 14)}-${n}`,\n      episode_id: `${c.key}-${stamp.replace(/[-:.TZ]/g, '').slice(0, 14)}-${n}`,\n      series: c.key,\n      stage: 'idea',\n      status: 'queued',\n      gen_attempts: 0,\n      render_checks: 0,\n      created_at: stamp,\n      updated_at: stamp,\n    } });\n  }\n}\nreturn out;\n"
+      },
+      "id": "0e554480-51c6-4a48-9d31-0c80a066185a",
       "name": "Series Config",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        864,
-        128
+        1080,
+        200
       ]
     },
     {
       "parameters": {
-        "promptType": "define",
-        "text": "=Series: {{ $json.name }}\nPremise: {{ $json.premise }}\nRecurring characters: {{ $json.characters }}\nVisual style: {{ $json.visual_style }}\nEpisode rules: {{ $json.idea_rules }}\nSound style: {{ $json.sound_style }}\nRequired series hashtags: {{ $json.hashtags }}\nToday's focus: {{ $json.today_focus }}\nDuration: {{ $json.duration }} seconds, aspect ratio {{ $json.aspect_ratio }}\n\nWrite one new episode concept for this series. Use the Think tool to check it fits the series, is not generic, and is visually clear in a vertical frame.",
-        "hasOutputParser": true,
-        "options": {
-          "systemMessage": "You write episode concepts for recurring short-form AI video series (TikTok, vertical 9:16).\n\nRules:\n- Return exactly ONE concept as a JSON object with keys: title, idea, caption, environment, sound.\n- Stay inside the series premise, characters, visual style and episode rules you are given. Recurring characters must match their descriptions exactly.\n- The concept must be filmable as a single shot or a few connected beats within the given duration, with a clear hook in the first second and a satisfying ending.\n- title: max 8 words, internal working title.\n- idea: max 25 words, what happens on screen.\n- caption: short and punchy, one emoji, then the required series hashtags, then 2 to 3 episode-specific lowercase hashtags. Do not claim hashtags are trending.\n- environment: max 30 words: setting, lighting, textures, camera style, matching the idea.\n- sound: max 15 words: music, ambience, sound effects or dialogue.\n- No real people, brands or logos.\n- Output only the JSON object, no markdown."
-        }
-      },
-      "id": "6c735c70-8aba-4487-ade1-7d7976a827a8",
-      "name": "Generate Episode Idea",
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 2.2,
-      "position": [
-        1088,
-        128
-      ]
-    },
-    {
-      "parameters": {
-        "model": {
-          "__rl": true,
-          "mode": "list",
-          "value": "claude-sonnet-5-5",
-          "cachedResultName": "Claude Sonnet 5.5"
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "01840914-7586-430e-86b2-08a29f707a31",
+              "leftValue": "={{ $json.resume }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
         },
         "options": {}
       },
-      "id": "146d29e4-ac60-41ca-af72-588e9a474590",
-      "name": "Claude (Idea)",
-      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
-      "typeVersion": 1.6,
+      "id": "3262ea90-9a48-4579-ad46-d9e8d692f52c",
+      "name": "Resume?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
       "position": [
-        1008,
-        336
-      ],
-      "credentials": {
-        "anthropicApi": {
-          "id": "Iq3bwhfoQS1ek3z7",
-          "name": "Anthropic account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "jsonSchemaExample": "{\n  \"title\": \"Short working title\",\n  \"idea\": \"What happens on screen\",\n  \"caption\": \"Caption with emoji #series #tag\",\n  \"environment\": \"Setting, lighting, camera style\",\n  \"sound\": \"Music, ambience, effects\"\n}"
-      },
-      "id": "4df8d85f-f832-4e0e-b3b8-ac53304941e6",
-      "name": "Parse Idea",
-      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
-      "typeVersion": 1.2,
-      "position": [
-        1280,
-        336
+        1300,
+        200
       ]
     },
     {
       "parameters": {
-        "jsCode": "// Merge each generated idea back onto its series config.\nconst cfg = $('Series Config').all();\nconst stamp = new Date().toISOString();\nreturn $input.all().map((it, i) => {\n  const c = cfg[i].json;\n  const o = it.json.output || {};\n  return { json: {\n    ...c,\n    id: `${c.key}-${stamp.replace(/[-:.TZ]/g, '')}-${i}`,\n    series: c.key,\n    title: o.title || '',\n    idea: o.idea || '',\n    caption: o.caption || '',\n    environment_prompt: o.environment || '',\n    sound_prompt: o.sound || '',\n    status: 'for production',\n    created_at: stamp,\n  } };\n});\n"
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "336d3cbb-63b8-43a4-bb40-af208aa56725",
+              "leftValue": "={{ $json.fetch_linear }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       },
-      "id": "dc95e8f7-413d-4670-96c7-c710cb478bf7",
-      "name": "Build Episode Row",
+      "id": "2945bc23-81fe-4299-a225-454de09d26cd",
+      "name": "From Linear?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linear.app/graphql",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linearApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.linear_body }}",
+        "options": {}
+      },
+      "id": "4767d1ca-6532-4a89-8017-4a64df7fb8f9",
+      "name": "Get Linear Ideas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1740,
+        40
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Series Config').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Series Config').first().json.sheet_tab }}"
+        },
+        "options": {}
+      },
+      "id": "a209a310-7fc2-421d-a1b5-c0336dfe6e06",
+      "name": "Read Sheet For Dedupe",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1960,
+        40
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iIZolOTcTUieWw0a",
+          "name": "Google Sheets account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn approved Linear issues into new episodes (skipping ones already in the sheet).\nconst cfgs = $('Series Config').all().map(i => i.json).filter(c => c.fetch_linear);\nconst responses = $('Get Linear Ideas').all().map(i => i.json);\nconst seen = new Set($('Read Sheet For Dedupe').all()\n  .map(r => String(r.json.episode_id || '')).filter(Boolean));\nconst stamp = new Date().toISOString();\nconst out = [];\ncfgs.forEach((c, i) => {\n  const res = responses[i] || {};\n  if (res.errors) throw new Error('Linear API: ' + JSON.stringify(res.errors).slice(0, 300));\n  const data = res.data || {};\n  if ((data.paused?.nodes || []).length) return;            // PAUSE-ALL kill switch\n  const picked = (data.issues?.nodes || [])\n    .filter(n => !seen.has(n.identifier))\n    .filter(n => !(n.labels?.nodes || []).some(l => c.linear_skip_labels.includes(l.name)))\n    .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))\n    .slice(0, c.videos_per_run);\n  for (const n of picked) {\n    const labels = n.labels?.nodes || [];\n    out.push({ json: {\n      ...c,\n      fetch_linear: false,\n      linear_body: '',\n      id: n.identifier,\n      episode_id: n.identifier,\n      linear_issue: n.identifier,\n      linear_issue_id: n.id,\n      linear_url: n.url,\n      linear_remove_label_ids: labels.filter(l => c.linear_ready_labels.includes(l.name)).map(l => l.id),\n      publish_approved: labels.some(l => l.name === c.linear_publish_label),\n      title: n.title,\n      brief: `# ${n.title}\\n\\n${n.description || ''}`,\n      stage: 'plan',\n      status: 'queued',\n      gen_attempts: 0,\n      render_checks: 0,\n      created_at: stamp,\n      updated_at: stamp,\n    } });\n  }\n});\nreturn out;\n"
+      },
+      "id": "c6b31835-60e6-47ba-aa9a-392c950f7e39",
+      "name": "Pick New Linear Ideas",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1440,
-        128
+        2180,
+        40
       ]
     },
     {
       "parameters": {
-        "operation": "append",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "424985f6-07bb-4f4c-b91d-5bff98965981",
+      "name": "Start Episodes",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2400,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.sheet_tab }}"
+        },
+        "options": {}
+      },
+      "id": "c0b00696-35b5-443e-8a65-86b9dce0b00c",
+      "name": "Read Sheet Rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1520,
+        360
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iIZolOTcTUieWw0a",
+          "name": "Google Sheets account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Find rows to resume: status 'retry' (set by hand), or unfinished and stale.\nconst TERMINAL = ['ready for review', 'published', 'failed', 'planned', 'rendered'];\nconst configs = {};\nfor (const s of $('Series Config').all()) Object.assign(configs, s.json.configs || {});\nconst now = Date.now();\nconst out = [];\nfor (const it of $input.all()) {\n  const row = it.json;\n  if (!row.id || !row.series) continue;\n  const cfg = configs[row.series];\n  if (!cfg) continue;                                   // series removed or paused\n  const status = String(row.status || '').toLowerCase().trim();\n  const ts = Date.parse(row.updated_at || row.created_at || '');\n  const ageMin = isNaN(ts) ? Infinity : (now - ts) / 60000;\n  const manual = status === 'retry';\n  const stuck = !manual && !TERMINAL.includes(status) && ageMin >= cfg.resume_after_minutes;\n  if (!manual && !stuck) continue;\n\n  // Step back to the earliest stage whose inputs we actually have.\n  let stage = String(row.stage || 'idea').trim();\n  if (stage === 'publish' || stage === 'done') continue;      // publish by hand; done rows are finished\n  if (stage === 'finish' && !row.video_url) stage = 'render';\n  if (stage === 'render' && !row.job_id) stage = 'generate';\n  if (stage === 'generate' && !row.final_prompt) stage = 'plan';\n  if (stage === 'plan' && !row.brief) stage = 'idea';\n  if (stage === 'idea' && cfg.idea_source === 'linear') continue; // Linear ideas come back via the daily pull\n\n  const p = (cfg.pillars || []).find(x => x.name === row.pillar);\n  const fields = ['id', 'episode_id', 'scene_number', 'scene_count', 'scene_duration', 'series', 'pillar',\n    'title', 'caption', 'brief', 'final_prompt', 'job_id', 'video_url', 'linear_issue', 'linear_url', 'created_at'];\n  const kept = {};\n  for (const f of fields) if (row[f] !== undefined && row[f] !== '') kept[f] = row[f];\n  out.push({ json: {\n    ...cfg,\n    ...kept,\n    today_focus: p ? `${p.focus} Wardrobe: ${p.wardrobe}.` : cfg.today_focus,\n    stage,\n    status: 'resuming',\n    error: '',\n    render_checks: 0,\n    gen_attempts: manual ? 0 : (Number(row.gen_attempts) || 0),\n    updated_at: new Date().toISOString(),\n  } });\n}\nreturn out;\n"
+      },
+      "id": "c5b50775-df05-406e-a99f-58a006eff8b2",
+      "name": "Pick Resumable Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1740,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
           "mode": "id",
@@ -119,15 +318,13 @@
           "mappingMode": "defineBelow",
           "value": {
             "id": "={{ $json.id }}",
+            "episode_id": "={{ $json.episode_id }}",
             "series": "={{ $json.series }}",
-            "pillar": "={{ $json.pillar }}",
-            "title": "={{ $json.title }}",
-            "idea": "={{ $json.idea }}",
-            "caption": "={{ $json.caption }}",
-            "environment_prompt": "={{ $json.environment_prompt }}",
-            "sound_prompt": "={{ $json.sound_prompt }}",
             "status": "={{ $json.status }}",
-            "created_at": "={{ $json.created_at }}"
+            "stage": "={{ $json.stage }}",
+            "updated_at": "={{ $json.updated_at }}",
+            "gen_attempts": "={{ $json.gen_attempts }}",
+            "error": ""
           },
           "matchingColumns": [
             "id"
@@ -142,6 +339,36 @@
               "type": "string",
               "canBeUsedToMatch": true,
               "removed": false
+            },
+            {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
             },
             {
               "id": "series",
@@ -161,6 +388,26 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
               "removed": false
             },
             {
@@ -171,17 +418,7 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "idea",
-              "displayName": "idea",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
               "id": "caption",
@@ -191,31 +428,31 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
-              "id": "environment_prompt",
-              "displayName": "environment_prompt",
+              "id": "brief",
+              "displayName": "brief",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
-            },
-            {
-              "id": "sound_prompt",
-              "displayName": "sound_prompt",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
               "id": "final_prompt",
               "displayName": "final_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -234,8 +471,8 @@
               "removed": true
             },
             {
-              "id": "status",
-              "displayName": "status",
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -264,6 +501,26 @@
               "removed": true
             },
             {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
               "id": "error",
               "displayName": "error",
               "required": false,
@@ -271,7 +528,7 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "created_at",
@@ -281,46 +538,213 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
               "removed": false
             }
           ],
           "attemptToConvertTypes": false,
-          "convertFieldsToString": false
+          "convertFieldsToString": true
         },
         "options": {}
       },
-      "id": "d87017f7-f793-46a6-bd96-3f0df72421f9",
-      "name": "Log Idea to Sheet",
+      "id": "58bc407b-42bc-41bc-ab64-9f997c029707",
+      "name": "Mark Resuming",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        1664,
-        128
+        1960,
+        480
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "iIZolOTcTUieWw0a",
           "name": "Google Sheets account"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "fd643f17-784a-435a-8bf9-d0ab59c66460",
+      "name": "Episode Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d26fcc6a-6752-4ddf-b868-666d872f69ae",
+                    "leftValue": "={{ $json.stage }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "idea"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "idea"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "78f8e9b2-f05a-4e72-a4f9-66284c837587",
+                    "leftValue": "={{ $json.stage }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "plan"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "plan"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4b8410cc-df34-4cfd-b1d9-7386a94d3052",
+                    "leftValue": "={{ $json.stage }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "generate"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "generate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "327c3c2c-9976-4b61-99a9-c5e9cb01e3f8",
+                    "leftValue": "={{ $json.stage }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "render"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "render"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2c7c1d00-b9e7-430c-95ae-ca4e27bcddd2",
+                    "leftValue": "={{ $json.stage }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "finish"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "finish"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c19a700b-6278-47f0-9778-10ce3118cf86",
+      "name": "Route by Stage",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        860,
+        1140
+      ]
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Series: {{ $('Build Episode Row').item.json.name }}\nRecurring characters: {{ $('Build Episode Row').item.json.characters }}\nVisual style: {{ $('Build Episode Row').item.json.visual_style }}\nToday's focus: {{ $('Build Episode Row').item.json.today_focus }}\nSeries prompt rules (must follow): {{ $('Build Episode Row').item.json.prompt_rules }}\nDuration: {{ $('Build Episode Row').item.json.duration }} seconds, aspect ratio {{ $('Build Episode Row').item.json.aspect_ratio }}\n\nEpisode idea: {{ $('Build Episode Row').item.json.idea }}\nEnvironment: {{ $('Build Episode Row').item.json.environment_prompt }}\nSound: {{ $('Build Episode Row').item.json.sound_prompt }}\n\nUse the Think tool to check the prompt keeps the characters on-model and fits the duration.",
+        "text": "=Series: {{ $json.name }}\nPremise: {{ $json.premise }}\nRecurring characters: {{ $json.characters }}\nVisual style: {{ $json.visual_style }}\nEpisode rules: {{ $json.idea_rules }}\nSound style: {{ $json.sound_style }}\nRequired series hashtags: {{ $json.hashtags }}\nToday's focus: {{ $json.today_focus }}\nDuration: {{ $json.duration }} seconds, aspect ratio {{ $json.aspect_ratio }}\n\nWrite one new episode concept for this series.\n\nUse the Think tool once to plan and check your answer. After thinking, you MUST reply with the final JSON object as your message. Never end your turn with only a Think call or an empty reply.",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are a creative director turning a short-form episode concept into ONE text-to-video prompt for a model like Veo 3 (via Higgsfield).\n\nWrite final_prompt as plain prose (not JSON, no markdown, no line breaks), 120-200 words, covering in order:\n1. Subject and recurring characters, using their visual descriptions word for word.\n2. Setting and environment.\n3. Action as timed beats across the duration (e.g. 0-2s hook, 2-6s, 6-8s ending).\n4. Camera: shot type and movement.\n5. Lighting, color palette and overall style.\n6. Sound: music, ambience, effects, and any spoken line in quotes.\nAvoid on-screen text, subtitles, logos, brands and real people.\n\nReturn a JSON object with exactly one key: final_prompt."
+          "systemMessage": "You write episode concepts for recurring short-form AI video series (TikTok, vertical 9:16).\n\nRules:\n- Return exactly ONE concept as a JSON object with keys: title, idea, caption, environment, sound.\n- Stay inside the series premise, characters, visual style and episode rules you are given. Recurring characters must match their descriptions exactly.\n- The concept must be filmable as a single shot or a few connected beats within the given duration, with a clear hook in the first second and a satisfying ending.\n- title: max 8 words, internal working title.\n- idea: max 25 words, what happens on screen.\n- caption: short and punchy, one emoji, then the required series hashtags, then 2 to 3 episode-specific lowercase hashtags. Do not claim hashtags are trending.\n- environment: max 30 words: setting, lighting, textures, camera style, matching the idea.\n- sound: max 15 words: music, ambience, sound effects or dialogue.\n- No real people, brands or logos.\n- Output only the JSON object, no markdown.\n\nYou may use the Think tool once, but your final message must always be the JSON object."
         }
       },
-      "id": "6dc43701-3198-4417-a3f6-b5e73e1f38bf",
-      "name": "Write Video Prompt",
+      "id": "c36a2edb-d25f-4603-9741-93f522a72be3",
+      "name": "Generate Episode Idea",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2.2,
       "position": [
-        640,
-        608
-      ]
+        1100,
+        820
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
     },
     {
       "parameters": {
@@ -330,15 +754,17 @@
           "value": "claude-sonnet-5-5",
           "cachedResultName": "Claude Sonnet 5.5"
         },
-        "options": {}
+        "options": {
+          "maxTokensToSample": 4096
+        }
       },
-      "id": "0b46c380-c287-4853-93db-935d8c7b4e01",
-      "name": "Claude (Prompt)",
+      "id": "fbe9e20c-82e6-4311-8f24-4c00403cb2ae",
+      "name": "Claude (Idea)",
       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1.6,
       "position": [
-        560,
-        816
+        1020,
+        1020
       ],
       "credentials": {
         "anthropicApi": {
@@ -349,41 +775,761 @@
     },
     {
       "parameters": {},
-      "id": "122ebc1c-562e-45c6-ad0b-68f9ffa20626",
-      "name": "Think (Prompt)",
+      "id": "a59da12f-2782-49fb-95b8-87fe644d444b",
+      "name": "Think (Idea)",
       "type": "@n8n/n8n-nodes-langchain.toolThink",
       "typeVersion": 1,
       "position": [
-        704,
-        816
-      ],
-      "disabled": true
+        1160,
+        1020
+      ]
     },
     {
       "parameters": {
-        "jsonSchemaExample": "{\n  \"final_prompt\": \"One paragraph text-to-video prompt\"\n}"
+        "jsonSchemaExample": "{\n  \"title\": \"Short working title\",\n  \"idea\": \"What happens on screen\",\n  \"caption\": \"Caption with emoji #series #tag\",\n  \"environment\": \"Setting, lighting, camera style\",\n  \"sound\": \"Music, ambience, effects\"\n}"
       },
-      "id": "7515cd83-d3a2-44af-8435-e348677f9f84",
-      "name": "Parse Prompt",
+      "id": "076fc2e2-ee84-4329-aaf1-fa06648b8a21",
+      "name": "Parse Idea",
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.2,
       "position": [
-        848,
-        816
+        1300,
+        1020
       ]
     },
     {
       "parameters": {
-        "jsCode": "// Attach the final prompt and build the Higgsfield generate_video params.\nconst rows = $('Build Episode Row').all();\nreturn $input.all().map((it, i) => {\n  const r = rows[i].json;\n  const prompt = ((it.json.output || {}).final_prompt || '').trim();\n  return { json: {\n    ...r,\n    final_prompt: prompt,\n    higgsfield_params: {\n      prompt,\n      model: r.model,\n      aspect_ratio: r.aspect_ratio,\n      duration: r.duration,\n      count: 1,\n      use_unlim: false, // must be explicit, or Higgsfield may ask instead of generating\n    },\n  } };\n});\n"
+        "jsCode": "// Generated series: merge Claude's idea onto the episode and write it up as a brief.\nconst c = $('Episode Trigger').first().json;\nconst o = $input.first().json.output || {};\nif (!o.idea) throw new Error('Idea agent returned no idea: ' + JSON.stringify($input.first().json).slice(0, 300));\nreturn [{ json: {\n  ...c,\n  title: o.title || '',\n  caption: o.caption || '',\n  brief: `# ${o.title || 'Episode'}\\n\\nIdea: ${o.idea}\\nEnvironment: ${o.environment || ''}\\nSound: ${o.sound || ''}\\nCaption: ${o.caption || ''}`,\n  stage: 'plan',\n  status: 'idea ready',\n  updated_at: new Date().toISOString(),\n} }];\n"
       },
-      "id": "7491887e-2544-4d19-8855-c1d889f2053e",
-      "name": "Build Higgsfield Params",
+      "id": "96ee8660-0d50-4058-bd73-57902b0bcc39",
+      "name": "Build Episode Row",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1008,
-        608
+        1400,
+        820
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "episode_id": "={{ $json.episode_id }}",
+            "series": "={{ $json.series }}",
+            "status": "={{ $json.status }}",
+            "stage": "={{ $json.stage }}",
+            "updated_at": "={{ $json.updated_at }}",
+            "pillar": "={{ $json.pillar }}",
+            "title": "={{ $json.title }}",
+            "caption": "={{ $json.caption }}",
+            "brief": "={{ $json.brief }}",
+            "created_at": "={{ $json.created_at }}",
+            "error": ""
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "series",
+              "displayName": "series",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pillar",
+              "displayName": "pillar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "brief",
+              "displayName": "brief",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "final_prompt",
+              "displayName": "final_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "23ba992f-aee8-4910-acaf-fbdedf1e7814",
+      "name": "Save Episode",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1600,
+        820
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iIZolOTcTUieWw0a",
+          "name": "Google Sheets account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage entry point. Arrives with the full episode (resume / loop),\n// or with a sheet row after a save, in which case use the step before it.\nconst j = $input.first().json;\nreturn [{ json: ('key' in j) ? j : $('Build Episode Row').first().json }];\n"
+      },
+      "id": "038ffe27-f671-430e-9526-51696786aa1e",
+      "name": "Plan Stage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1800,
+        820
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Series: {{ $json.name }}\nRecurring characters (copy word for word): {{ $json.characters }}\nVisual style: {{ $json.visual_style }}\nSeries prompt rules (must follow): {{ $json.prompt_rules }}\nSound style: {{ $json.sound_style }}\nDefault focus (the brief overrides it): {{ $json.today_focus }}\nRequired hashtags: {{ $json.hashtags }}\nTarget length: {{ $json.duration }} seconds. Max scene length: {{ $json.max_scene_seconds }} seconds. Aspect ratio {{ $json.aspect_ratio }}.\n\nEpisode brief:\n{{ $json.brief }}\n\nUse the Think tool once to plan and check your answer. After thinking, you MUST reply with the final JSON object as your message. Never end your turn with only a Think call or an empty reply.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You turn an episode brief into a scene-by-scene render plan for a text-to-video model (Seedance via Higgsfield). The model renders each scene separately and only sees that scene's prompt, so every prompt must stand on its own.\n\nRules:\n- If the brief has a shot list, follow it exactly: same number of scenes, order, timings, actions and spoken lines. Otherwise split the target length into as few scenes as possible, each no longer than the max scene length.\n- duration_seconds is a whole number from 4 to the max scene length. Scene durations add up to the brief's stated length, or to the target length if the brief gives none.\n- Each prompt is plain prose of 150-300 words covering, in order: the recurring character description copied word for word; wardrobe, hair and makeup; setting and props; action as timed beats within the scene (times start at 0 for each scene); camera framing and movement; lighting and palette; sound, with every spoken line in double quotes, timed, at about 2.5 words per second.\n- Keep wardrobe, setting, lighting and framing identical across scenes unless the brief changes them. A scene that continues the previous one starts from the previous scene's final pose and framing.\n- Never put on-screen text, captions, logos, app UI, real people or brand names in a prompt. Text is added in editing.\n- If the brief and the series notes disagree, follow the brief, except for the character description and the series prompt rules, which always apply.\n- title: short working title. caption: the brief's caption if it has one, otherwise write one with the required hashtags plus 2 to 3 episode-specific ones.\n\nReturn a JSON object: {\"title\": \"...\", \"caption\": \"...\", \"scenes\": [{\"scene_number\": 1, \"duration_seconds\": 15, \"prompt\": \"...\"}]}\n\nYou may use the Think tool once, but your final message must always be the JSON object."
+        }
+      },
+      "id": "3fce1c94-1fb8-4511-adc1-be724f9b921f",
+      "name": "Plan Scenes",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        2020,
+        820
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5-5",
+          "cachedResultName": "Claude Sonnet 5.5"
+        },
+        "options": {
+          "maxTokensToSample": 8192
+        }
+      },
+      "id": "4c32eb8f-3932-42b8-92e3-ff2a5a3c301f",
+      "name": "Claude (Plan)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        1940,
+        1020
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "Iq3bwhfoQS1ek3z7",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "097d578b-c7e1-4c0b-8079-e6f93f7fb023",
+      "name": "Think (Plan)",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        1020
       ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"title\": \"Short working title\",\n  \"caption\": \"Post caption #tags\",\n  \"scenes\": [\n    {\n      \"scene_number\": 1,\n      \"duration_seconds\": 15,\n      \"prompt\": \"Self-contained prompt for this scene\"\n    }\n  ]\n}"
+      },
+      "id": "866fc2b6-43f4-4e82-b786-f9802b75a514",
+      "name": "Parse Scenes",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        2220,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One row for the episode, plus one row per scene. Scenes share episode_id.\nconst c = $('Plan Stage').first().json;\nconst o = $input.first().json.output || {};\nconst scenes = Array.isArray(o.scenes) ? o.scenes : [];\nif (!scenes.length) throw new Error('Scene planner returned no scenes: ' + JSON.stringify(o).slice(0, 300));\nconst now = new Date().toISOString();\nconst ep = c.episode_id || c.id;\nconst max = Number(c.max_scene_seconds) || 15;\nconst base = { ...c, episode_id: ep, title: o.title || c.title || '', caption: o.caption || c.caption || '',\n  scene_count: scenes.length, error: '', updated_at: now };\nconst items = [{ json: { ...base, id: ep, scene_number: 0, stage: 'done', status: 'planned', final_prompt: '' } }];\nscenes.forEach((s, k) => {\n  const prompt = String(s.prompt || '').trim();\n  if (!prompt) throw new Error(`Scene ${k + 1} has no prompt`);\n  const dur = Math.max(4, Math.min(max, Math.round(Number(s.duration_seconds) || max)));\n  items.push({ json: { ...base, id: `${ep}-s${k + 1}`, scene_number: k + 1, scene_duration: dur,\n    final_prompt: prompt, stage: 'generate', status: 'prompt ready', gen_attempts: 0, render_checks: 0,\n    job_id: '', video_url: '' } });\n});\nreturn items;\n"
+      },
+      "id": "23a4029c-574f-4519-9427-9610e2932c5d",
+      "name": "Build Scene Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2300,
+        820
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "episode_id": "={{ $json.episode_id }}",
+            "series": "={{ $json.series }}",
+            "status": "={{ $json.status }}",
+            "stage": "={{ $json.stage }}",
+            "updated_at": "={{ $json.updated_at }}",
+            "scene_number": "={{ $json.scene_number }}",
+            "scene_count": "={{ $json.scene_count }}",
+            "pillar": "={{ $json.pillar }}",
+            "title": "={{ $json.title }}",
+            "caption": "={{ $json.caption }}",
+            "final_prompt": "={{ $json.final_prompt }}",
+            "scene_duration": "={{ $json.scene_duration }}",
+            "job_id": "={{ $json.job_id }}",
+            "gen_attempts": "={{ $json.gen_attempts }}",
+            "video_url": "={{ $json.video_url }}",
+            "linear_issue": "={{ $json.linear_issue }}",
+            "linear_url": "={{ $json.linear_url }}",
+            "error": "={{ $json.error }}",
+            "created_at": "={{ $json.created_at }}",
+            "brief": "={{ $json.scene_number === 0 ? $json.brief : '' }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "series",
+              "displayName": "series",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pillar",
+              "displayName": "pillar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "brief",
+              "displayName": "brief",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "final_prompt",
+              "displayName": "final_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "42a2501d-8695-451f-a0cf-2087f6e09a32",
+      "name": "Save Scenes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2500,
+        820
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iIZolOTcTUieWw0a",
+          "name": "Google Sheets account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Hand only the scene rows (not the episode row) to the renderer.\nreturn $('Build Scene Rows').all().filter(i => Number(i.json.scene_number) > 0);\n"
+      },
+      "id": "16ed9e34-ed79-4539-8359-4194b4bb8217",
+      "name": "Scene Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2700,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "dbcfd17e-c381-457a-b0f0-66f9518478e5",
+      "name": "Start Scenes",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2900,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Entry to rendering: first try, resume, or a conditional retry.\nconst c = $input.first().json;\nif (!('key' in c)) throw new Error('Render Queue got no scene context');\nif (!c.final_prompt) throw new Error('No final_prompt to render');\nconst params = {\n  prompt: c.final_prompt,\n  model: c.model,\n  aspect_ratio: c.aspect_ratio,\n  duration: Number(c.scene_duration || c.duration),\n  count: 1,\n  use_unlim: false, // must be explicit, or Higgsfield may ask instead of generating\n};\nconst medias = [\n  ...(c.image_refs || []).map(value => ({ value, role: 'image_references' })),\n  ...(c.audio_refs || []).map(value => ({ value, role: 'audio_references' })),\n];\nif (medias.length) { params.medias = medias; params.mode = 'omni_reference'; } // Seedance (model 'auto')\nreturn [{ json: { ...c, stage: 'generate', gen_attempts: (Number(c.gen_attempts) || 0) + 1, higgsfield_params: params } }];\n"
+      },
+      "id": "89662971-b3d1-4c7e-b669-283952c14f23",
+      "name": "Render Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        1260
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -399,7 +1545,7 @@
           "mappingMode": "defineBelow",
           "value": {
             "params": "={{ $json.higgsfield_params }}",
-            "context": "Scheduled episode for a recurring short-form video series"
+            "context": "Scheduled scene for a recurring short-form video series"
           },
           "matchingColumns": [],
           "schema": [
@@ -427,80 +1573,338 @@
         },
         "options": {}
       },
-      "id": "6b3ef235-ea6f-4c49-aa8a-bb84765f084c",
+      "id": "72015185-b379-459e-8674-c377f2e62c25",
       "name": "Generate Higgsfield Video",
       "type": "@n8n/n8n-nodes-langchain.mcpClient",
       "typeVersion": 1.1,
       "position": [
-        1200,
-        608
+        1300,
+        1260
       ],
       "credentials": {
         "mcpOAuth2Api": {
           "id": "ljBOlm5ResDRb0s7",
           "name": "Higgsfield"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
-        "jsCode": "\n// MCP results can come back as objects or as JSON text inside content[].text.\n// Walk everything and collect key/value pairs so we don't depend on one shape.\nfunction collect(v, acc) {\n  if (typeof v === 'string') {\n    const t = v.trim();\n    if (t.startsWith('{') || t.startsWith('[')) { try { collect(JSON.parse(t), acc); } catch (e) {} }\n    acc.strings.push(v);\n    return;\n  }\n  if (Array.isArray(v)) { v.forEach(x => collect(x, acc)); return; }\n  if (v && typeof v === 'object') {\n    for (const [k, x] of Object.entries(v)) {\n      if (x === null || typeof x !== 'object') acc.kv.push([k.toLowerCase(), x]);\n      collect(x, acc);\n    }\n  }\n}\nfunction scan(v) { const acc = { kv: [], strings: [] }; collect(v, acc); return acc; }\nconst UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;\n\nconst rows = $('Build Higgsfield Params').all();\nreturn $input.all().map((it, i) => {\n  const r = rows[i].json;\n  const { kv, strings } = scan(it.json);\n  let job = kv.find(([k, v]) => (k === 'job_id' || k === 'jobid') && UUID.test(String(v)));\n  if (!job) job = kv.find(([k, v]) => k === 'id' && UUID.test(String(v)));\n  let jobId = job ? String(job[1]).match(UUID)[0] : null;\n  if (!jobId) { const m = strings.join(' ').match(UUID); if (m) jobId = m[0]; }\n  const err = kv.find(([k]) => k === 'error' || k === 'message');\n  return { json: {\n    ...r,\n    job_id: jobId,\n    render_checks: 0,\n    render_status: jobId ? 'pending' : 'failed',\n    error: jobId ? '' : `No job id from Higgsfield: ${err ? err[1] : strings.join(' ').slice(0, 300)}`,\n  } };\n});\n"
+        "jsCode": "\n// MCP results can come back as objects or as JSON text inside content[].text.\n// Walk everything and collect key/value pairs so we don't depend on one shape.\nfunction collect(v, acc) {\n  if (typeof v === 'string') {\n    const t = v.trim();\n    if (t.startsWith('{') || t.startsWith('[')) { try { collect(JSON.parse(t), acc); } catch (e) {} }\n    acc.strings.push(v);\n    return;\n  }\n  if (Array.isArray(v)) { v.forEach(x => collect(x, acc)); return; }\n  if (v && typeof v === 'object') {\n    for (const [k, x] of Object.entries(v)) {\n      if (x === null || typeof x !== 'object') acc.kv.push([k.toLowerCase(), x]);\n      collect(x, acc);\n    }\n  }\n}\nfunction scan(v) { const acc = { kv: [], strings: [] }; collect(v, acc); return acc; }\nconst UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;\n\nconst c = $('Render Queue').first().json;\nconst res = $input.first().json;\nconst { kv, strings } = scan(res);\nlet job = kv.find(([k, v]) => (k === 'job_id' || k === 'jobid') && UUID.test(String(v)));\nif (!job) job = kv.find(([k, v]) => k === 'id' && UUID.test(String(v)));\nlet jobId = job ? String(job[1]).match(UUID)[0] : null;\nif (!jobId) { const m = strings.join(' ').match(UUID); if (m) jobId = m[0]; }\nif (!jobId) {\n  const err = kv.find(([k]) => k === 'error' || k === 'message');\n  throw new Error('No job id from Higgsfield: ' + (err ? err[1] : JSON.stringify(res).slice(0, 400)));\n}\nreturn [{ json: { ...c, job_id: jobId, stage: 'render', status: 'rendering', render_checks: 0, error: '', updated_at: new Date().toISOString() } }];\n"
       },
-      "id": "47f4f020-6b5d-434d-8218-794a39e0408b",
+      "id": "913cbca5-850d-401f-8b5b-16bf6f1384b1",
       "name": "Extract Job ID",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1408,
-        608
-      ]
+        1500,
+        1260
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose",
-            "version": 2
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "episode_id": "={{ $json.episode_id }}",
+            "series": "={{ $json.series }}",
+            "status": "={{ $json.status }}",
+            "stage": "={{ $json.stage }}",
+            "updated_at": "={{ $json.updated_at }}",
+            "job_id": "={{ $json.job_id }}",
+            "gen_attempts": "={{ $json.gen_attempts }}",
+            "error": ""
           },
-          "conditions": [
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
             {
-              "id": "221a1909-0175-4302-ba0a-b13648926d54",
-              "leftValue": "={{ $json.render_status }}",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              },
-              "rightValue": "pending"
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "series",
+              "displayName": "series",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pillar",
+              "displayName": "pillar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "brief",
+              "displayName": "brief",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "final_prompt",
+              "displayName": "final_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
             }
           ],
-          "combinator": "and"
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
         },
         "options": {}
       },
-      "id": "b6899f5a-f3ea-4987-9738-8b4a7fbd9405",
-      "name": "Job Started?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
+      "id": "e7ed3eba-a5fb-4d54-bfbf-1363736af805",
+      "name": "Save Job",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
       "position": [
-        1600,
-        608
-      ]
+        1700,
+        1260
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iIZolOTcTUieWw0a",
+          "name": "Google Sheets account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
-        "amount": 90
+        "jsCode": "// Stage entry point. Arrives with the full episode (resume / loop),\n// or with a sheet row after a save, in which case use the step before it.\nconst j = $input.first().json;\nreturn [{ json: ('key' in j) ? j : $('Extract Job ID').first().json }];\n"
       },
-      "id": "3e92be82-21ac-42ab-bb39-e940dfbe0b73",
+      "id": "2a55d7ce-bb57-4d43-abc3-5fea54abde0d",
+      "name": "Render Stage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        1260
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "amount": 90,
+        "unit": "seconds"
+      },
+      "id": "752e29e5-a366-4476-97fe-f195633b151e",
       "name": "Wait for Render",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1808,
-        528
+        2100,
+        1260
       ],
-      "webhookId": "730f8630-feee-4106-bd2b-3d6d66bfd573"
+      "webhookId": "5113a375-f78f-4ffc-9299-fc80a2fbeaa1"
     },
     {
       "parameters": {
@@ -544,33 +1948,38 @@
         },
         "options": {}
       },
-      "id": "d6348607-a4d4-4dc4-9814-c6306a80051c",
+      "id": "f86937d9-561b-48de-bce0-948e91fe6105",
       "name": "Check Render Status",
       "type": "@n8n/n8n-nodes-langchain.mcpClient",
       "typeVersion": 1.1,
       "position": [
-        2000,
-        528
+        2300,
+        1260
       ],
       "credentials": {
         "mcpOAuth2Api": {
           "id": "ljBOlm5ResDRb0s7",
           "name": "Higgsfield"
         }
-      }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 10000
     },
     {
       "parameters": {
-        "jsCode": "\n// MCP results can come back as objects or as JSON text inside content[].text.\n// Walk everything and collect key/value pairs so we don't depend on one shape.\nfunction collect(v, acc) {\n  if (typeof v === 'string') {\n    const t = v.trim();\n    if (t.startsWith('{') || t.startsWith('[')) { try { collect(JSON.parse(t), acc); } catch (e) {} }\n    acc.strings.push(v);\n    return;\n  }\n  if (Array.isArray(v)) { v.forEach(x => collect(x, acc)); return; }\n  if (v && typeof v === 'object') {\n    for (const [k, x] of Object.entries(v)) {\n      if (x === null || typeof x !== 'object') acc.kv.push([k.toLowerCase(), x]);\n      collect(x, acc);\n    }\n  }\n}\nfunction scan(v) { const acc = { kv: [], strings: [] }; collect(v, acc); return acc; }\nconst UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;\n\nconst ctx = $('Wait for Render').all();\nconst DONE = ['completed', 'complete', 'succeeded', 'success', 'done', 'finished'];\nconst FAIL = ['failed', 'failure', 'error', 'nsfw', 'ip_detected', 'cancelled', 'canceled'];\nreturn $input.all().map((it, i) => {\n  const r = ctx[i].json;\n  const { kv } = scan(it.json);\n  const statusPair = kv.find(([k]) => k === 'status' || k === 'state');\n  const raw = statusPair ? String(statusPair[1]).toLowerCase() : '';\n  const urls = kv.filter(([k, v]) => k.includes('url') && typeof v === 'string' && /^https?:\\/\\//.test(v)).map(([, v]) => v);\n  const video = urls.find(u => /\\.(mp4|mov|webm)(\\?|$)/i.test(u)) || urls[0] || '';\n  const errPair = kv.find(([k]) => k === 'error');\n  const checks = (r.render_checks || 0) + 1;\n  let s = 'pending';\n  if (DONE.includes(raw) && video) s = 'done';\n  else if (FAIL.includes(raw)) s = 'failed';\n  else if (checks >= r.max_render_checks) s = 'failed';\n  return { json: {\n    ...r,\n    render_checks: checks,\n    render_status: s,\n    video_url: video,\n    error: s === 'failed' ? (errPair ? String(errPair[1]) : (FAIL.includes(raw) ? raw : `Timed out after ${checks} checks`)) : '',\n  } };\n});\n"
+        "jsCode": "\n// MCP results can come back as objects or as JSON text inside content[].text.\n// Walk everything and collect key/value pairs so we don't depend on one shape.\nfunction collect(v, acc) {\n  if (typeof v === 'string') {\n    const t = v.trim();\n    if (t.startsWith('{') || t.startsWith('[')) { try { collect(JSON.parse(t), acc); } catch (e) {} }\n    acc.strings.push(v);\n    return;\n  }\n  if (Array.isArray(v)) { v.forEach(x => collect(x, acc)); return; }\n  if (v && typeof v === 'object') {\n    for (const [k, x] of Object.entries(v)) {\n      if (x === null || typeof x !== 'object') acc.kv.push([k.toLowerCase(), x]);\n      collect(x, acc);\n    }\n  }\n}\nfunction scan(v) { const acc = { kv: [], strings: [] }; collect(v, acc); return acc; }\nconst UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;\n\nconst r = $('Render Stage').first().json;\nconst res = $input.first().json;\nconst DONE = ['completed', 'complete', 'succeeded', 'success', 'done', 'finished'];\nconst FAIL = ['failed', 'failure', 'error', 'nsfw', 'ip_detected', 'cancelled', 'canceled'];\nconst NO_RETRY = ['nsfw', 'ip_detected'];\nconst { kv } = scan(res);\nconst statusPair = kv.find(([k]) => k === 'status' || k === 'state');\nconst raw = statusPair ? String(statusPair[1]).toLowerCase() : '';\nconst urls = kv.filter(([k, v]) => k.includes('url') && typeof v === 'string' && /^https?:\\/\\//.test(v)).map(([, v]) => v);\nconst video = urls.find(u => /\\.(mp4|mov|webm)(\\?|$)/i.test(u)) || urls[0] || '';\nconst errPair = kv.find(([k]) => k === 'error');\nconst checks = (Number(r.render_checks) || 0) + 1;\nconst attempts = Number(r.gen_attempts) || 1;\n\nlet s = 'pending', error = '';\nif (DONE.includes(raw) && video) s = 'done';\nelse if (FAIL.includes(raw)) {\n  error = errPair ? String(errPair[1]) : raw;\n  s = (!NO_RETRY.includes(raw) && attempts < r.max_generate_attempts) ? 'retry' : 'failed';\n} else if (checks >= r.max_render_checks) {\n  error = `Render still not finished after ${checks} checks`;\n  s = attempts < r.max_generate_attempts ? 'retry' : 'failed';\n} else if (!raw) {\n  // Unknown reply shape: keep polling, but record what came back for debugging.\n  error = 'Unrecognised status reply: ' + JSON.stringify(res).slice(0, 300);\n}\nreturn [{ json: {\n  ...r,\n  render_checks: checks,\n  render_status: s,\n  video_url: video || r.video_url || '',\n  stage: s === 'done' ? 'finish' : (s === 'retry' ? 'generate' : 'render'),\n  error,\n  updated_at: new Date().toISOString(),\n} }];\n"
       },
-      "id": "2b1b30a1-befc-4619-84cc-0a68e2842899",
+      "id": "3c5160ad-659f-4f8f-9473-52f500b6ea70",
       "name": "Parse Render Status",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2208,
-        528
-      ]
+        2500,
+        1260
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -586,7 +1995,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "b2269b91-b537-43f7-b886-0e94e0436755",
+                    "id": "73402d8c-8d7c-41fd-9158-faf33eb59241",
                     "leftValue": "={{ $json.render_status }}",
                     "operator": {
                       "type": "string",
@@ -610,7 +2019,31 @@
                 },
                 "conditions": [
                   {
-                    "id": "a8bee5ae-080a-43de-a356-87d6db6b54d5",
+                    "id": "5ce8585e-236f-45a6-a11a-1205dea7df80",
+                    "leftValue": "={{ $json.render_status }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "retry"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "retry"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "52a2cebc-a8e8-490d-9e8e-a9b53861339d",
                     "leftValue": "={{ $json.render_status }}",
                     "operator": {
                       "type": "string",
@@ -634,7 +2067,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "3b27ad7b-6e60-47d6-902e-79f406abb405",
+                    "id": "4ed4dca6-5628-4024-9f0f-df97dc921745",
                     "leftValue": "={{ $json.render_status }}",
                     "operator": {
                       "type": "string",
@@ -652,14 +2085,359 @@
         },
         "options": {}
       },
-      "id": "731ee1da-f06e-474a-a747-576f51aa216d",
+      "id": "54924bc6-1a2a-4b4a-8ab7-0259650aa0d8",
       "name": "Render Result",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        2400,
-        528
+        2700,
+        1260
       ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// A scene finished rendering (or a resumed row that already has its video).\nconst c = $input.first().json;\nif (!('key' in c)) throw new Error('Finish Stage got no scene context');\nreturn [{ json: { ...c, stage: 'finish', status: 'rendered', error: '', updated_at: new Date().toISOString() } }];\n"
+      },
+      "id": "c43685e4-6d43-4d93-912a-4635f6938027",
+      "name": "Finish Stage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        1620
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "episode_id": "={{ $json.episode_id }}",
+            "series": "={{ $json.series }}",
+            "status": "={{ $json.status }}",
+            "stage": "={{ $json.stage }}",
+            "updated_at": "={{ $json.updated_at }}",
+            "video_url": "={{ $json.video_url }}",
+            "job_id": "={{ $json.job_id }}",
+            "error": ""
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "series",
+              "displayName": "series",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pillar",
+              "displayName": "pillar",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "brief",
+              "displayName": "brief",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "final_prompt",
+              "displayName": "final_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "job_id",
+              "displayName": "job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "video_url",
+              "displayName": "video_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "3f075131-b037-4b3d-8f8d-f806a4022453",
+      "name": "Mark Rendered",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1300,
+        1620
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iIZolOTcTUieWw0a",
+          "name": "Google Sheets account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Finish Stage').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Finish Stage').first().json.sheet_tab }}"
+        },
+        "options": {},
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "episode_id",
+              "lookupValue": "={{ $('Finish Stage').first().json.episode_id }}"
+            }
+          ]
+        }
+      },
+      "id": "d2315455-4cd7-4d9e-ae80-1f24500e1a36",
+      "name": "Read Episode Scenes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1500,
+        1620
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iIZolOTcTUieWw0a",
+          "name": "Google Sheets account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Is every scene of this episode rendered? If so, exactly one scene acts on it.\nconst c = $('Finish Stage').first().json;\nconst rows = $input.all().map(i => i.json)\n  .filter(r => String(r.episode_id) === String(c.episode_id) && Number(r.scene_number) > 0);\nconst byId = Object.fromEntries(rows.map(r => [r.id, r]));\nbyId[c.id] = { ...(byId[c.id] || {}), ...c };\nconst scenes = Object.values(byId).sort((a, b) => Number(a.scene_number) - Number(b.scene_number));\nconst DONE = ['rendered', 'ready for review', 'published'];\nconst total = Number(c.scene_count) || 1;\nconst complete = scenes.length >= total && scenes.every(s => DONE.includes(String(s.status)));\n// If two scenes finish at the same moment both see \"complete\"; the one with the\n// latest update (ties: higher scene number) is the one that acts.\nconst rank = s => [Date.parse(s.updated_at) || 0, Number(s.scene_number)];\nconst last = scenes.reduce((a, b) => { const x = rank(a), y = rank(b); return (y[0] > x[0] || (y[0] === x[0] && y[1] > x[1])) ? b : a; });\nconst acts = complete && String(last.id) === String(c.id);\n\nconst urls = scenes.map(s => `${s.scene_number}. ${s.video_url}`).join('\\n');\nlet linear_body = '';\nif (acts && c.linear_issue_id) {\n  const body = `**Rendered by n8n**: ${total} scene${total > 1 ? 's' : ''} for ${c.episode_id}\\n\\n${urls}\\n\\n` +\n    (total > 1 ? 'Next: stitch the scenes, add captions and on-screen text, then review.' : 'Next: add captions and review.');\n  const removes = (c.linear_remove_label_ids || []).map((id, k) =>\n    `r${k}: issueRemoveLabel(id: $issue, labelId: \"${id}\") { success }`).join('\\n');\n  const add = c.linear_done_label_id ? `done: issueAddLabel(id: $issue, labelId: \"${c.linear_done_label_id}\") { success }` : '';\n  linear_body = JSON.stringify({\n    query: `mutation Rendered($issue: String!, $body: String!) {\\n comment: commentCreate(input: { issueId: $issue, body: $body }) { success }\\n${removes}\\n${add}\\n}`,\n    variables: { issue: c.linear_issue_id, body },\n  });\n}\nreturn [{ json: {\n  ...c,\n  episode_complete: acts,\n  all_video_urls: scenes.map(s => s.video_url).join('\\n'),\n  linear_body,\n  // Auto-publish only single-clip episodes; Linear episodes also need the publish label.\n  can_publish: acts && total === 1 && c.auto_publish === true &&\n    (c.idea_source !== 'linear' || c.publish_approved === true),\n} }];\n"
+      },
+      "id": "af1c56c1-f6dd-4094-8830-0dfa87439acb",
+      "name": "Episode Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        1620
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -667,13 +2445,13 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict",
+            "typeValidation": "loose",
             "version": 2
           },
           "conditions": [
             {
-              "id": "1eba6021-ec27-4220-bdac-50c1536bf7f4",
-              "leftValue": "={{ $json.auto_publish }}",
+              "id": "3de1a3d7-9e3e-4a49-b131-2a5f889e7f7e",
+              "leftValue": "={{ $json.episode_complete }}",
               "operator": {
                 "type": "boolean",
                 "operation": "true",
@@ -685,18 +2463,121 @@
         },
         "options": {}
       },
-      "id": "83f2a8f1-051e-4602-abbd-ae25e3229893",
-      "name": "Auto-publish?",
+      "id": "242f6ebf-de2f-4060-a83d-83e4e277a097",
+      "name": "Episode Complete?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        640,
-        1088
+        1900,
+        1620
       ]
     },
     {
       "parameters": {
-        "operation": "update",
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a64c9e45-42e2-4d61-9304-81a8b7967f3f",
+              "leftValue": "={{ $json.linear_body }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4dbae24f-b135-49cb-836b-2ddce401980c",
+      "name": "From Linear Issue?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2100,
+        1540
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linear.app/graphql",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linearApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.linear_body }}",
+        "options": {}
+      },
+      "id": "fba999d1-b6ba-480e-9a3a-d3fc7972d656",
+      "name": "Update Linear Issue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2300,
+        1460
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: $('Episode Check').first().json }];\n"
+      },
+      "id": "398c0e18-4a1a-4f06-9c0e-42416537815e",
+      "name": "After Linear",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2500,
+        1460
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ed920632-01a0-4773-8cf0-8592e0f8c8be",
+              "leftValue": "={{ $json.can_publish }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "074af489-59c0-4de9-93b0-fd98f939212a",
+      "name": "Auto-publish?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2700,
+        1580
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
           "mode": "id",
@@ -710,11 +2591,14 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "id": "={{ $json.id }}",
-            "final_prompt": "={{ $json.final_prompt }}",
-            "job_id": "={{ $json.job_id }}",
-            "video_url": "={{ $json.video_url }}",
-            "status": "ready for review"
+            "id": "={{ $json.episode_id }}",
+            "episode_id": "={{ $json.episode_id }}",
+            "series": "={{ $json.series }}",
+            "status": "ready for review",
+            "stage": "done",
+            "updated_at": "={{ $json.updated_at }}",
+            "video_url": "={{ $json.all_video_urls }}",
+            "error": ""
           },
           "matchingColumns": [
             "id"
@@ -731,6 +2615,36 @@
               "removed": false
             },
             {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
               "id": "series",
               "displayName": "series",
               "required": false,
@@ -738,7 +2652,7 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "pillar",
@@ -751,18 +2665,28 @@
               "removed": true
             },
             {
-              "id": "title",
-              "displayName": "title",
+              "id": "status",
+              "displayName": "status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
-              "id": "idea",
-              "displayName": "idea",
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -781,18 +2705,8 @@
               "removed": true
             },
             {
-              "id": "environment_prompt",
-              "displayName": "environment_prompt",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": true
-            },
-            {
-              "id": "sound_prompt",
-              "displayName": "sound_prompt",
+              "id": "brief",
+              "displayName": "brief",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -808,7 +2722,17 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
             },
             {
               "id": "job_id",
@@ -818,17 +2742,17 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
-              "id": "status",
-              "displayName": "status",
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
               "id": "video_url",
@@ -851,6 +2775,26 @@
               "removed": true
             },
             {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
               "id": "error",
               "displayName": "error",
               "required": false,
@@ -858,7 +2802,7 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "created_at",
@@ -869,62 +2813,58 @@
               "type": "string",
               "canBeUsedToMatch": true,
               "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
-          "convertFieldsToString": false
+          "convertFieldsToString": true
         },
         "options": {}
       },
-      "id": "f38b6a54-e957-46a8-8dee-86e8176da43b",
+      "id": "bb4d91a1-43ab-4333-96f8-8f8baed87ede",
       "name": "Mark Ready for Review",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        880,
-        1280
+        2940,
+        1720
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "iIZolOTcTUieWw0a",
           "name": "Google Sheets account"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
         "resource": "media",
         "mediaUrl": "={{ $json.video_url }}"
       },
-      "id": "801426f9-486f-4f82-afdd-7c69b7d273df",
+      "id": "2f424c24-3be8-456c-9cb7-1fa308e0c4af",
       "name": "Upload Video to Blotato",
       "type": "@blotato/n8n-nodes-blotato.blotato",
       "typeVersion": 2,
       "position": [
-        880,
-        1104
-      ]
-    },
-    {
-      "parameters": {
-        "mode": "combine",
-        "combineBy": "combineByPosition",
-        "options": {
-          "clashHandling": {
-            "values": {
-              "resolveClash": "preferInput1"
-            }
-          }
-        }
-      },
-      "id": "19d0092d-7835-4962-b812-4acf0aafacb7",
-      "name": "Attach Media URL",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3,
-      "position": [
-        1088,
-        976
-      ]
+        2940,
+        1500
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 10000
     },
     {
       "parameters": {
@@ -932,64 +2872,47 @@
         "accountId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ $json.tiktok_account_id }}"
+          "value": "={{ $('Episode Check').first().json.tiktok_account_id }}"
         },
-        "postContentText": "={{ $json.caption }}",
+        "postContentText": "={{ $('Episode Check').first().json.caption }}",
         "postContentMediaUrls": "={{ $json.url }}",
         "options": {}
       },
-      "id": "a11da62d-cfae-4841-9a45-2f34e7ca8c02",
+      "id": "f27bcfa6-f0e2-4d24-8a95-7acd867e03f5",
       "name": "Post to TikTok",
       "type": "@blotato/n8n-nodes-blotato.blotato",
       "typeVersion": 2,
       "position": [
-        1280,
-        1104
-      ]
+        3160,
+        1500
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
-        "mode": "combine",
-        "combineBy": "combineByPosition",
-        "options": {
-          "clashHandling": {
-            "values": {
-              "resolveClash": "preferInput1"
-            }
-          }
-        }
-      },
-      "id": "2d105317-e04a-4163-8c8d-309ef27262eb",
-      "name": "Combine Post Result",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3,
-      "position": [
-        1488,
-        976
-      ]
-    },
-    {
-      "parameters": {
-        "operation": "update",
+        "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ $json.sheet_id }}"
+          "value": "={{ $('Episode Check').first().json.sheet_id }}"
         },
         "sheetName": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $json.sheet_tab }}"
+          "value": "={{ $('Episode Check').first().json.sheet_tab }}"
         },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "id": "={{ $json.id }}",
-            "final_prompt": "={{ $json.final_prompt }}",
-            "job_id": "={{ $json.job_id }}",
-            "video_url": "={{ $json.video_url }}",
-            "post_id": "={{ $json.postSubmissionId || $json.submissionId || $json.postId || '' }}",
-            "status": "published"
+            "id": "={{ $('Episode Check').first().json.episode_id }}",
+            "episode_id": "={{ $('Episode Check').first().json.episode_id }}",
+            "series": "={{ $('Episode Check').first().json.series }}",
+            "status": "published",
+            "stage": "done",
+            "updated_at": "={{ $now.toISO() }}",
+            "error": "",
+            "video_url": "={{ $('Episode Check').first().json.video_url }}",
+            "post_id": "={{ $json.postSubmissionId || $json.submissionId || $json.postId || '' }}"
           },
           "matchingColumns": [
             "id"
@@ -1006,6 +2929,36 @@
               "removed": false
             },
             {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
               "id": "series",
               "displayName": "series",
               "required": false,
@@ -1013,7 +2966,7 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "pillar",
@@ -1026,18 +2979,28 @@
               "removed": true
             },
             {
-              "id": "title",
-              "displayName": "title",
+              "id": "status",
+              "displayName": "status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
-              "id": "idea",
-              "displayName": "idea",
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -1056,18 +3019,8 @@
               "removed": true
             },
             {
-              "id": "environment_prompt",
-              "displayName": "environment_prompt",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": true
-            },
-            {
-              "id": "sound_prompt",
-              "displayName": "sound_prompt",
+              "id": "brief",
+              "displayName": "brief",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -1083,7 +3036,17 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
             },
             {
               "id": "job_id",
@@ -1093,17 +3056,17 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
-              "id": "status",
-              "displayName": "status",
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
             },
             {
               "id": "video_url",
@@ -1126,6 +3089,26 @@
               "removed": false
             },
             {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
               "id": "error",
               "displayName": "error",
               "required": false,
@@ -1133,7 +3116,7 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "created_at",
@@ -1144,31 +3127,57 @@
               "type": "string",
               "canBeUsedToMatch": true,
               "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
-          "convertFieldsToString": false
+          "convertFieldsToString": true
         },
         "options": {}
       },
-      "id": "42d6c2c6-ece3-4a84-9ccf-baa3f543b6dc",
+      "id": "67d50f13-445a-42b9-8839-cb74542aa15d",
       "name": "Mark Published",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        1696,
-        976
+        3380,
+        1500
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "iIZolOTcTUieWw0a",
           "name": "Google Sheets account"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
-        "operation": "update",
+        "jsCode": "// Turn any error output into a 'failed' row that says where and why.\nconst j = $input.first().json;\nconst from = $prevNode.name;\nconst CTX = {\n  'Generate Episode Idea': ['Episode Trigger', 'idea'],\n  'Build Episode Row': ['Episode Trigger', 'idea'],\n  'Plan Stage': ['Episode Trigger', 'plan'],\n  'Plan Scenes': ['Plan Stage', 'plan'],\n  'Build Scene Rows': ['Plan Stage', 'plan'],\n  'Render Queue': ['Episode Trigger', 'generate'],\n  'Generate Higgsfield Video': ['Render Queue', 'generate'],\n  'Extract Job ID': ['Render Queue', 'generate'],\n  'Render Stage': ['Episode Trigger', 'render'],\n  'Check Render Status': ['Render Stage', 'render'],\n  'Parse Render Status': ['Render Stage', 'render'],\n  'Render Result': [null, 'render'],\n  'Finish Stage': ['Episode Trigger', 'finish'],\n  'Episode Check': ['Finish Stage', 'finish'],\n  'Upload Video to Blotato': ['Episode Check', 'publish'],\n  'Post to TikTok': ['Episode Check', 'publish'],\n};\nconst [ctxNode, stage] = CTX[from] || [null, 'idea'];\nlet ctx = ('key' in j) ? j : null;\nif (!ctx && ctxNode) { try { ctx = $(ctxNode).first().json; } catch (e) {} }\nif (!ctx) ctx = $('Episode Trigger').first().json;\nlet err = j.error;\nif (err && typeof err === 'object') err = err.message || JSON.stringify(err);\nif (!err) err = j.message || 'Unknown error';\n// Publishing failures belong to the episode row, not the scene row.\nif (stage === 'publish' && ctx.episode_id) ctx = { ...ctx, id: ctx.episode_id };\nreturn [{ json: {\n  ...ctx,\n  stage: ('key' in j) && j.stage ? j.stage : stage,\n  status: 'failed',\n  error: `[${from}] ${String(err).slice(0, 500)}`,\n  updated_at: new Date().toISOString(),\n} }];\n"
+      },
+      "id": "eb2fd22a-ea1f-4131-8561-cc7a1950d3d0",
+      "name": "Describe Failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2900,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
           "mode": "id",
@@ -1183,10 +3192,17 @@
           "mappingMode": "defineBelow",
           "value": {
             "id": "={{ $json.id }}",
-            "final_prompt": "={{ $json.final_prompt }}",
+            "episode_id": "={{ $json.episode_id }}",
+            "series": "={{ $json.series }}",
+            "status": "={{ $json.status }}",
+            "stage": "={{ $json.stage }}",
+            "updated_at": "={{ $json.updated_at }}",
             "job_id": "={{ $json.job_id }}",
+            "gen_attempts": "={{ $json.gen_attempts }}",
             "error": "={{ $json.error }}",
-            "status": "failed"
+            "brief": "={{ Number($json.scene_number || 0) === 0 ? ($json.brief || '') : '' }}",
+            "linear_issue": "={{ $json.linear_issue || '' }}",
+            "linear_url": "={{ $json.linear_url || '' }}"
           },
           "matchingColumns": [
             "id"
@@ -1203,6 +3219,36 @@
               "removed": false
             },
             {
+              "id": "episode_id",
+              "displayName": "episode_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scene_number",
+              "displayName": "scene_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scene_count",
+              "displayName": "scene_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
               "id": "series",
               "displayName": "series",
               "required": false,
@@ -1210,7 +3256,7 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "pillar",
@@ -1223,18 +3269,28 @@
               "removed": true
             },
             {
-              "id": "title",
-              "displayName": "title",
+              "id": "status",
+              "displayName": "status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
-              "id": "idea",
-              "displayName": "idea",
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -1253,24 +3309,14 @@
               "removed": true
             },
             {
-              "id": "environment_prompt",
-              "displayName": "environment_prompt",
+              "id": "brief",
+              "displayName": "brief",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": true
-            },
-            {
-              "id": "sound_prompt",
-              "displayName": "sound_prompt",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": true
+              "removed": false
             },
             {
               "id": "final_prompt",
@@ -1280,7 +3326,17 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true,
-              "removed": false
+              "removed": true
+            },
+            {
+              "id": "scene_duration",
+              "displayName": "scene_duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
             },
             {
               "id": "job_id",
@@ -1293,8 +3349,8 @@
               "removed": false
             },
             {
-              "id": "status",
-              "displayName": "status",
+              "id": "gen_attempts",
+              "displayName": "gen_attempts",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -1323,6 +3379,26 @@
               "removed": true
             },
             {
+              "id": "linear_issue",
+              "displayName": "linear_issue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "linear_url",
+              "displayName": "linear_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
               "id": "error",
               "displayName": "error",
               "required": false,
@@ -1341,103 +3417,88 @@
               "type": "string",
               "canBeUsedToMatch": true,
               "removed": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
-          "convertFieldsToString": false
+          "convertFieldsToString": true
         },
         "options": {}
       },
-      "id": "6c70958d-20c4-4b43-be65-73412bd59aae",
+      "id": "7918a5dc-7d66-4cb4-b494-3e8c34f0f83b",
       "name": "Mark Failed",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        2640,
-        720
+        3120,
+        1120
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "iIZolOTcTUieWw0a",
           "name": "Google Sheets account"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
-        "content": "## Multi-series video pipeline\nDaily: for each active series -> idea -> video prompt -> Higgsfield render -> (optional) TikTok via Blotato. Every step is logged to one Google Sheet.\n\n### Add or change a series\nOpen **Series Config** and copy a block in `SERIES`. That's the only place series details live. Per-series overrides: `model`, `duration`, `aspect_ratio`, `auto_publish`, `videos_per_run`, `sheet_tab`.\n\n### One-time setup\n1. In the sheet, create a tab named `videos` with these headers in row 1:\n`id, series, pillar, title, idea, caption, environment_prompt, sound_prompt, final_prompt, job_id, status, video_url, post_id, error, created_at`\n2. Re-select credentials on: both Claude nodes, the 4 sheet nodes, both Higgsfield nodes, both Blotato nodes.\n3. Open **Generate Higgsfield Video** and **Check Render Status** once so n8n refreshes the tool schema.\n4. Put each series' Blotato TikTok account ID in Series Config. In **Post to TikTok**, check the TikTok options (privacy, AI-generated label).\n5. Leave `auto_publish: false` until a few renders look right. Videos stop at `ready for review` in the sheet.\n\n### Statuses\nfor production -> ready for review | published | failed (see `error`)\n",
-        "height": 1300,
-        "width": 560,
+        "content": "## Multi-series video pipeline\n**Save the workflow before the first run.** It calls itself: one execution per episode, then one per scene.\n\n### Where ideas come from\n- `idea_source: 'linear'` (Zoa): each day, picks the oldest open issues in `linear_project` that have a `linear_ready_labels` label and none of `linear_skip_labels`, not already in the sheet. Any open `PAUSE-ALL` issue stops new pickups.\n- `idea_source: 'generate'` (Puddles): **Generate Episode Idea** writes one.\n\n### Scenes\n**Plan Scenes** (Claude) turns the brief (Linear description or generated idea) into scenes of at most `max_scene_seconds`, following the brief's shot list when it has one. Each scene renders as its own row. Rows of one episode share `episode_id`; `scene_number` orders them (0 = the episode row).\n\nWhen every scene is rendered: the Linear issue gets a comment with the scene links and the `Zoa: Generated` label, and the episode row (scene 0) goes to `ready for review`. Single-clip episodes can auto-publish (`auto_publish: true`, plus `zoa:post` on the issue for Linear series). Multi-scene episodes are never auto-posted: they need stitching and captions first.\n\n### Sheet tab `videos`, row 1 headers\n`id, episode_id, scene_number, scene_count, series, pillar, status, stage, title, caption, brief, final_prompt, scene_duration, job_id, gen_attempts, video_url, post_id, linear_issue, linear_url, error, created_at, updated_at`\n\n### Statuses\nEpisode row: queued -> idea ready -> planned -> ready for review / published\nScene rows: prompt ready -> rendering -> rendered\n`failed`: `error` starts with the node that failed; `stage` is where it stopped.\n\n### Retries and resume\n- Claude steps 3 tries; status checks 3; failed renders re-submitted up to `max_generate_attempts` (not nsfw / ip blocks). Submitting and posting never auto-retry.\n- Hourly: rows with no update for `resume_after_minutes` continue from their `stage`.\n- Manual: set `status` to `retry` (optionally change `stage`) and click **Resume Now**.\n\n### One-time setup\nCredentials: Claude x3, Google Sheets, Higgsfield x2, Blotato x2, and a **Linear API** credential on both Linear HTTP nodes. Open both Higgsfield nodes once. Add `image_refs` for Zoa when you have an approved reference image media ID.\n",
+        "width": 600,
+        "height": 2200,
         "color": 4
       },
-      "id": "aaba8a4a-9b63-4251-901b-b9e58b2e3b50",
+      "id": "ea3b4f07-0467-4899-9980-e55cbb09fc6b",
       "name": "Note: Setup",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -16,
-        -16
+        0,
+        -40
       ]
     },
     {
       "parameters": {
-        "content": "## 1. Pick series and write the episode idea",
-        "height": 460,
-        "width": 1300,
+        "content": "## Start: pull approved Linear issues / generate ideas, or resume unfinished rows",
+        "width": 1940,
+        "height": 600,
         "color": 7
       },
-      "id": "238e24df-225d-4613-aa3e-9023b0bc4cfe",
-      "name": "Note: Stage 1",
+      "id": "6740b605-7aff-4395-9953-e41633b04a34",
+      "name": "Note: Start",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        608,
-        0
+        620,
+        -60
       ]
     },
     {
       "parameters": {
-        "content": "## 2. Write the video prompt and render with Higgsfield (polls every 90s)",
-        "height": 460,
-        "width": 2340,
+        "content": "## Episode: idea -> plan scenes -> one execution per scene -> render loop -> finish (Linear update, review / publish)\nEvery red error output goes to **Describe Failure**.",
+        "width": 2480,
+        "height": 1300,
         "color": 7
       },
-      "id": "f9484484-2589-41e2-bd7f-c825879c57f7",
-      "name": "Note: Stage 2",
+      "id": "3da9bb74-4618-48b3-86f7-c8db245be485",
+      "name": "Note: Episode",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        528,
-        480
+        620,
+        700
       ]
-    },
-    {
-      "parameters": {
-        "content": "## 3. Publish to TikTok via Blotato, or hold for review",
-        "height": 420,
-        "width": 1440,
-        "color": 7
-      },
-      "id": "7608ee03-7cc0-4382-a22a-17576af4f043",
-      "name": "Note: Stage 3",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        528,
-        960
-      ]
-    },
-    {
-      "parameters": {},
-      "id": "627d141e-5182-4893-9e5a-038a475e2fa6",
-      "name": "Think (Idea)",
-      "type": "@n8n/n8n-nodes-langchain.toolThink",
-      "typeVersion": 1,
-      "position": [
-        1136,
-        336
-      ],
-      "disabled": true
     }
   ],
   "pinData": {},
@@ -1453,11 +3514,140 @@
         ]
       ]
     },
+    "Hourly Resume Check": {
+      "main": [
+        [
+          {
+            "node": "Resume Mode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Now": {
+      "main": [
+        [
+          {
+            "node": "Resume Mode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Mode": {
+      "main": [
+        [
+          {
+            "node": "Series Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Series Config": {
       "main": [
         [
           {
-            "node": "Generate Episode Idea",
+            "node": "Resume?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume?": {
+      "main": [
+        [
+          {
+            "node": "Read Sheet Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "From Linear?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From Linear?": {
+      "main": [
+        [
+          {
+            "node": "Get Linear Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Start Episodes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Linear Ideas": {
+      "main": [
+        [
+          {
+            "node": "Read Sheet For Dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Sheet For Dedupe": {
+      "main": [
+        [
+          {
+            "node": "Pick New Linear Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick New Linear Ideas": {
+      "main": [
+        [
+          {
+            "node": "Start Episodes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Sheet Rows": {
+      "main": [
+        [
+          {
+            "node": "Pick Resumable Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Resumable Rows": {
+      "main": [
+        [
+          {
+            "node": "Mark Resuming",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Start Episodes",
             "type": "main",
             "index": 0
           }
@@ -1475,12 +3665,106 @@
         ]
       ]
     },
+    "Think (Idea)": {
+      "ai_tool": [
+        [
+          {
+            "node": "Generate Episode Idea",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Parse Idea": {
       "ai_outputParser": [
         [
           {
             "node": "Generate Episode Idea",
             "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude (Plan)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Plan Scenes",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think (Plan)": {
+      "ai_tool": [
+        [
+          {
+            "node": "Plan Scenes",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Scenes": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Plan Scenes",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Episode Trigger": {
+      "main": [
+        [
+          {
+            "node": "Route by Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Stage": {
+      "main": [
+        [
+          {
+            "node": "Generate Episode Idea",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Plan Stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Render Queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Render Stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finish Stage",
+            "type": "main",
             "index": 0
           }
         ]
@@ -1494,6 +3778,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1501,73 +3792,119 @@
       "main": [
         [
           {
-            "node": "Log Idea to Sheet",
+            "node": "Save Episode",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Log Idea to Sheet": {
+    "Save Episode": {
       "main": [
         [
           {
-            "node": "Write Video Prompt",
+            "node": "Plan Stage",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Claude (Prompt)": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Write Video Prompt",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Think (Prompt)": {
-      "ai_tool": [
-        [
-          {
-            "node": "Write Video Prompt",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Parse Prompt": {
-      "ai_outputParser": [
-        [
-          {
-            "node": "Write Video Prompt",
-            "type": "ai_outputParser",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Write Video Prompt": {
+    "Plan Stage": {
       "main": [
         [
           {
-            "node": "Build Higgsfield Params",
+            "node": "Plan Scenes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Build Higgsfield Params": {
+    "Plan Scenes": {
+      "main": [
+        [
+          {
+            "node": "Build Scene Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Scene Rows": {
+      "main": [
+        [
+          {
+            "node": "Save Scenes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Scenes": {
+      "main": [
+        [
+          {
+            "node": "Scene Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scene Items": {
+      "main": [
+        [
+          {
+            "node": "Start Scenes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Queue": {
       "main": [
         [
           {
             "node": "Generate Higgsfield Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
@@ -1582,6 +3919,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1589,14 +3933,32 @@
       "main": [
         [
           {
-            "node": "Job Started?",
+            "node": "Save Job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Job Started?": {
+    "Save Job": {
+      "main": [
+        [
+          {
+            "node": "Render Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Stage": {
       "main": [
         [
           {
@@ -1607,7 +3969,7 @@
         ],
         [
           {
-            "node": "Mark Failed",
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
@@ -1633,6 +3995,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1644,6 +4013,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -1651,21 +4027,137 @@
       "main": [
         [
           {
+            "node": "Finish Stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Render Queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Render Stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finish Stage": {
+      "main": [
+        [
+          {
+            "node": "Mark Rendered",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Rendered": {
+      "main": [
+        [
+          {
+            "node": "Read Episode Scenes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Episode Scenes": {
+      "main": [
+        [
+          {
+            "node": "Episode Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Episode Check": {
+      "main": [
+        [
+          {
+            "node": "Episode Complete?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Episode Complete?": {
+      "main": [
+        [
+          {
+            "node": "From Linear Issue?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "From Linear Issue?": {
+      "main": [
+        [
+          {
+            "node": "Update Linear Issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
             "node": "Auto-publish?",
             "type": "main",
             "index": 0
           }
-        ],
+        ]
+      ]
+    },
+    "Update Linear Issue": {
+      "main": [
         [
           {
-            "node": "Mark Failed",
+            "node": "After Linear",
             "type": "main",
             "index": 0
           }
-        ],
+        ]
+      ]
+    },
+    "After Linear": {
+      "main": [
         [
           {
-            "node": "Wait for Render",
+            "node": "Auto-publish?",
             "type": "main",
             "index": 0
           }
@@ -1677,11 +4169,6 @@
         [
           {
             "node": "Upload Video to Blotato",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Attach Media URL",
             "type": "main",
             "index": 0
           }
@@ -1699,23 +4186,14 @@
       "main": [
         [
           {
-            "node": "Attach Media URL",
-            "type": "main",
-            "index": 1
-          }
-        ]
-      ]
-    },
-    "Attach Media URL": {
-      "main": [
-        [
-          {
             "node": "Post to TikTok",
             "type": "main",
             "index": 0
-          },
+          }
+        ],
+        [
           {
-            "node": "Combine Post Result",
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
@@ -1726,30 +4204,26 @@
       "main": [
         [
           {
-            "node": "Combine Post Result",
+            "node": "Mark Published",
             "type": "main",
-            "index": 1
+            "index": 0
           }
-        ]
-      ]
-    },
-    "Combine Post Result": {
-      "main": [
+        ],
         [
           {
-            "node": "Mark Published",
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Think (Idea)": {
-      "ai_tool": [
+    "Describe Failure": {
+      "main": [
         [
           {
-            "node": "Generate Episode Idea",
-            "type": "ai_tool",
+            "node": "Mark Failed",
+            "type": "main",
             "index": 0
           }
         ]
@@ -1759,14 +4233,8 @@
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate",
-    "availableInMCP": true
+    "binaryMode": "separate"
   },
-  "versionId": "f5349fd1-81ff-4a76-a6c1-68c873e4373c",
-  "meta": {
-    "instanceId": "70e5f77347d0157ca4aba6a689f56ec60aed4a552c7d400946b63553797360c2"
-  },
-  "nodeGroups": [],
-  "id": "Y40RXmXhiwA7cpZJ",
-  "tags": []
+  "tags": [],
+  "id": "Y40RXmXhiwA7cpZJ"
 }
