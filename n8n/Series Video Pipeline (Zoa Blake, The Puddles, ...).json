@@ -78,7 +78,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// ================= SERIES CONFIG =================\n// Everything series-specific lives here. To add a series, copy one block in\n// SERIES, give it a new `key`, and fill in the fields. Set active:false to pause.\n// Any GLOBAL value can be overridden per series (e.g. model, duration, sheet_tab).\n// `characters` is pasted word for word into every video prompt: keep it exact.\n// `pillars` (optional) rotates one focus per day, e.g. beauty / tech.\n\nconst GLOBAL = {\n  sheet_id: '119Is7_eJI5Frd_nSeH9bxr9s7J9rF4RrTFAOGsjo_UM', // Google Sheet ID\n  sheet_tab: 'videos',          // tab with the columns listed in the sticky note\n  model: 'auto',                // Higgsfield video model id; 'auto' = Higgsfield default\n  aspect_ratio: '9:16',\n  duration: 8,                  // seconds per generated clip\n  max_render_checks: 20,        // x 90s wait = ~30 min before marking timeout\n  max_generate_attempts: 2,     // re-submit a failed render once (never for nsfw / ip blocks)\n  resume_after_minutes: 60,     // unfinished rows older than this get resumed\n  auto_publish: false,          // false = stop at \"ready for review\" in the sheet\n  videos_per_run: 1,             // episodes started per day\n  idea_source: 'generate',      // 'generate' = Claude writes the idea; 'linear' = take approved Linear issues\n  max_scene_seconds: 15,        // longest single render; longer episodes are split into scenes\n  image_refs: [],               // Higgsfield media IDs of character reference images (keeps the face consistent)\n  audio_refs: [],               // Higgsfield media IDs of a locked voice reference\n  pillars: [],\n  prompt_rules: '',\n};\n\nconst SERIES = [\n  {\n    key: 'zoa',\n    name: 'Zoa Blake',\n    active: true,\n    tiktok_account_id: 'REPLACE_WITH_BLOTATO_ACCOUNT_ID',\n    duration: 30,                 // target episode length; the planner splits it into scenes\n    idea_source: 'linear',\n    linear_project: 'Zoa Pipeline',\n    linear_ready_labels: ['Zoa: Approved', 'Zoa: Prompt Drafted'],   // picked up for rendering\n    linear_skip_labels: ['needs-ness-input', 'Zoa: Storyboard Ready', 'Zoa: Generated', 'Zoa: Ready to Post', 'PAUSE-ALL'],\n    linear_publish_label: 'zoa:post',                                 // only Vanessa applies it; required to auto-publish\n    linear_done_label_id: '8e545659-26bb-466e-ad78-4fa77b7bf707',     // \"Zoa: Generated\", added when all scenes render\n    audio_refs: ['4cf3c422-c4fa-4c89-a80d-4b3baa2bb53e'],             // locked Zoa voice (from NES-497)\n    image_refs: [],                                                   // TODO: media ID of an approved Zoa reference image\n    premise: `Zoa Blake is a 20-year-old beauty and lifestyle creator who actually understands tech and AI. Warm, natural, girl-next-door with a cool tech edge. She never performs being AI or announces it; disclosure lives in the platform AI label. Content filters a real life: real routines, real products, honest education, no fake results.`,\n    characters: `Zoa Blake, a 20-year-old woman, medium olive skin with real skin texture and visible pores, soft oval face, warm dark brown eyes, natural lashes, relatively straight brows with a soft low arch sitting low and relaxed, natural nose, natural full lips, small beauty mark on her left cheek below the eye, rich brunette dark brown hair with subtle warm dimension worn down or in a low ponytail, no-makeup makeup with tinted moisturizer look, soft blush, lip gloss and mascara, small silver hoop earrings, average healthy believable build, photorealistic phone-camera realism.`,\n    pillars: [\n      { name: 'beauty', focus: 'Beauty and lifestyle: routine breakdowns, product reach-fors, label literacy.', wardrobe: 'soft neutrals, white tee, knit sweater or casual at-home set' },\n      { name: 'tech', focus: 'Tech and AI: app and AI-tool audits, prompt tricks.', wardrobe: 'black or charcoal top, minimal streetwear, headphones around neck or on desk' },\n    ],\n    visual_style: `Warm neutrals, beige walls, soft whites; black and charcoal for tech posts; one signature accent color in props. Natural window light at the vanity, soft lamp light at the desk, 2 to 3 light sources, plausible windows only. Phone-camera realism, slight handheld, vertical 9:16.`,\n    idea_rules: `Visual-led B-roll with Zoa voiceover narration and a text overlay hook. No sustained on-camera talking or lip-sync; a short spoken hook only where the episode calls for it. Avoid: fake results, pretending she used a product on her own skin, undisclosed ads, medical claims, real people. Say \"ya girl\", never \"AI girl\".`,\n    prompt_rules: `No mirrors. No logos or readable brand names. No lip-sync or sustained talking to camera. Plausible windows only. Phone-camera realism with slight handheld movement. Leave clean space for a text overlay added in editing.`,\n    sound_style: `Warm young woman's voiceover, conversational bestie tone, natural pace, never robotic. Soft lo-fi or acoustic bed at low volume. Quiet natural room ambience.`,\n    hashtags: '#zoablake #beautytok #skincare #aitips',\n  },\n  {\n    key: 'puddles',\n    name: 'The Puddles',\n    active: true,\n    tiktok_account_id: 'REPLACE_WITH_BLOTATO_ACCOUNT_ID',\n    duration: 8,                  // one morph clip per episode\n    premise: `Original jelly puddle characters who pull themselves together, morph to explain trending topics and everyday concepts, then melt back down. Deadpan, sleepy, unbothered humor: a bored little king explaining the world while slowly melting under pressure.`,\n    characters: `Lead Puddle: a soft aqua turquoise glossy slightly translucent jelly character, deeper teal in the drips and puddle base, tall rounded rectangle body like a bar of soap or melting popsicle, head and body one block with the top sagging, bottom melting into about six drips with a central stem into an oval puddle base like a goblet, no legs, large round white eyes close together with heavy half-closed lids and small dark brown pupils looking sideways, thick dark brown arched brows, small round nose, flat downturned mouth, thin noodle arms with four-fingered hands, small orange crown with black ball tips tilted off-center on his head, red watch with white face on his left wrist, sleepy deadpan unbothered expression, glossy 3D render with soft studio lighting.`,\n    // Supporting cast (coral pink, lemon yellow, lavender puddles) is left out until\n    // their colors and accessories are confirmed. Add their descriptions here when ready.\n    visual_style: `Saturated candy colors on clean pastel or plain studio backgrounds, aqua turquoise lead always the color anchor. Soft glossy 3D studio light, wet specular highlights on jelly surfaces, gentle shadows. Locked-off or slow push-in camera, morph centered in frame with room to stretch and reshape.`,\n    idea_rules: `The morph is the signature: the body wobbles, stretches and reshapes into a costume, prop, archetype, chart or scene, holds the gag, then snaps or melts back. Recurring bits: checking his red watch while melting, crown slipping as he sags. Morph into archetypes (the influencer, the day trader, the tech CEO, the news anchor), never identifiable real people. No logos, no real news footage, no words put in real people's mouths.`,\n    prompt_rules: `Lead Puddle only, centered. Structure: pulled together, wobble and morph, hold the gag, melt or snap back. Wet squelch, wobble and drip sound effects on the morph. No real people, no logos, no on-screen text.`,\n    sound_style: `Deadpan dry voiceover, low energy, unbothered, comedic pauses while melting. Wet squelch, wobble and drip effects on every morph. Light playful music under the narration, never overpowering it.`,\n    hashtags: '#thepuddles #explained #jelly #morph',\n  },\n  // {\n  //   key: 'new_series', name: 'New Series', active: false,\n  //   tiktok_account_id: '...', premise: '...', characters: '...',\n  //   visual_style: '...', idea_rules: '...', prompt_rules: '...',\n  //   sound_style: '...', hashtags: '#newseries',\n  // },\n];\n\n// ---------- below here is plumbing, no need to edit ----------\nconst day = Math.floor(Date.now() / 86400000);\nconst stamp = new Date().toISOString();\nconst configs = SERIES.filter(s => s.active).map(s => {\n  const cfg = { ...GLOBAL, ...s };\n  const p = cfg.pillars.length ? cfg.pillars[day % cfg.pillars.length] : null;\n  cfg.pillar = p ? p.name : '';\n  cfg.today_focus = p ? `${p.focus} Wardrobe: ${p.wardrobe}.` : 'Any episode that fits the series.';\n  return cfg;\n});\n\n// Resume mode: hand the configs to the resume branch, one item per sheet.\nconst first = $input.first();\nif (first && first.json && first.json.resume) {\n  const sheets = {};\n  for (const c of configs) {\n    const k = `${c.sheet_id}|${c.sheet_tab}`;\n    sheets[k] = sheets[k] || { resume: true, sheet_id: c.sheet_id, sheet_tab: c.sheet_tab, configs: {} };\n    sheets[k].configs[c.key] = c;\n  }\n  return Object.values(sheets).map(json => ({ json }));\n}\n\n// Normal mode. Linear series: one item that fetches approved issues.\n// Generated series: one new episode per videos_per_run.\nconst LINEAR_QUERY = `query Ideas($project: String!, $labels: [String!]) {\n  issues(first: 50, filter: { project: { name: { eq: $project } }, labels: { some: { name: { in: $labels } } }, state: { type: { nin: [\"completed\", \"canceled\"] } } }) {\n    nodes { id identifier title description url createdAt labels { nodes { id name } } }\n  }\n  paused: issues(first: 1, filter: { labels: { some: { name: { eq: \"PAUSE-ALL\" } } }, state: { type: { nin: [\"completed\", \"canceled\"] } } }) {\n    nodes { identifier }\n  }\n}`;\nconst out = [];\nfor (const c of configs) {\n  if (c.idea_source === 'linear') {\n    out.push({ json: { ...c, fetch_linear: true,\n      linear_body: JSON.stringify({ query: LINEAR_QUERY, variables: { project: c.linear_project, labels: c.linear_ready_labels } }) } });\n    continue;\n  }\n  for (let n = 0; n < c.videos_per_run; n++) {\n    out.push({ json: {\n      ...c,\n      id: `${c.key}-${stamp.replace(/[-:.TZ]/g, '').slice(0, 14)}-${n}`,\n      episode_id: `${c.key}-${stamp.replace(/[-:.TZ]/g, '').slice(0, 14)}-${n}`,\n      series: c.key,\n      stage: 'idea',\n      status: 'queued',\n      gen_attempts: 0,\n      render_checks: 0,\n      created_at: stamp,\n      updated_at: stamp,\n    } });\n  }\n}\nreturn out;\n"
+        "jsCode": "// ================= SERIES CONFIG =================\n// Everything series-specific lives here. To add a series, copy one block in\n// SERIES, give it a new `key`, and fill in the fields. Set active:false to pause.\n// Any GLOBAL value can be overridden per series (e.g. model, duration, sheet_tab).\n// `characters` is pasted word for word into every video prompt: keep it exact.\n// `pillars` (optional) rotates one focus per day, e.g. beauty / tech.\n\nconst GLOBAL = {\n  sheet_id: '119Is7_eJI5Frd_nSeH9bxr9s7J9rF4RrTFAOGsjo_UM', // Google Sheet ID\n  sheet_tab: 'videos',          // tab with the columns listed in the sticky note\n  model: 'cinematic_studio_video_3_5', // Higgsfield Cinema Studio 3.5: keeps the voice and character references. Never 'auto' or Seedance\n  fallback_model: 'flux_3_video', // used when a render is re-submitted after a failure\n  resolution: '720p',          // 1080p costs more credits\n  // Cinema Studio 3.5 look. Leave '' for the model's own choice.\n  camera_style: '',   // classic_static, silent_machine, one_take, epic_scale, intimate_observer, impossible_camera, documentary_snap, raw_chaos, dreamy_flow\n  light_scheme: '',   // soft_cross, contre_jour, overhead_fall, window, practicals, silhouette\n  color_grading: '',  // naturalistic_clean, bleached_warm, hyper_neon, teal_orange_epic, sodium_decay, cold_steel, bleach_bypass, classic_bw\n  style_prompt: '',   // free-text look and environment; empty = the series visual_style\n  aspect_ratio: '9:16',\n  duration: 8,                  // seconds per generated clip\n  max_render_checks: 20,        // x 90s wait = ~30 min before marking timeout\n  max_generate_attempts: 2,     // re-submit a failed render once (never for nsfw / ip blocks)\n  resume_after_minutes: 60,     // unfinished rows older than this get resumed\n  auto_publish: false,          // false = stop at \"ready for review\" in the sheet\n  youtube_upload: false,        // post finished single-clip episodes as a YouTube Short\n  youtube_privacy: 'private',   // keep 'private' until the channel is confirmed, then 'public'\n  youtube_channel_id: '',       // set after the first private upload is confirmed as the right channel\n  tiktok_upload: false,         // send finished single-clip episodes to TikTok\n  tiktok_mode: 'draft',         // 'draft' = lands in the TikTok inbox to finish in the app; 'direct' = posts\n  tiktok_privacy: 'SELF_ONLY',  // for 'direct'. Unaudited TikTok apps can only post SELF_ONLY\n  videos_per_run: 1,             // episodes started per day\n  idea_source: 'generate',      // 'generate' = Claude writes the idea; 'linear' = take approved Linear issues\n  max_scene_seconds: 15,        // longest single render; longer episodes are split into scenes\n  image_refs: [],               // Higgsfield media IDs of character reference images (keeps the face consistent)\n  audio_refs: [],               // Higgsfield media IDs of a locked voice reference\n  pillars: [],\n  prompt_rules: '',\n};\n\nconst SERIES = [\n  {\n    key: 'zoa',\n    name: 'Zoa Blake',\n    active: true,\n    youtube_upload: true,         // the YouTube and TikTok credentials in n8n are Zoa's accounts\n    tiktok_upload: true,\n    camera_style: 'intimate_observer',   // close, handheld phone-camera feel\n    light_scheme: 'window',              // natural window light at the vanity\n    color_grading: 'naturalistic_clean', // true-to-life skin tones\n    // Higgsfield Elements for her home (Spanish-style flat in Los Feliz). Render Queue sends the\n    // room named in each scene prompt as image references; no room named = the pillar default.\n    rooms: {\n      kitchen: ['7c21db77-ea88-4147-87f2-21bd09a3a96f', '525d6558-083b-47ed-8e6a-50b480075722'],   // Element \"Zoa Kitchen\"\n      office: ['40df843f-24da-4e76-8a5c-10c5f46b7dfd', '3717d808-7475-4fec-86cd-e392e8868987'],    // Element \"Zoa Office\"\n      living_room: ['285ee31b-0afa-4b2c-bc83-1324d5d2390d', 'd7cd3926-2bb4-4e86-ab35-62358eac8b76', '1a34b006-0f65-40dc-8aea-b8c255784baf', '1b88e21c-280b-4317-b0d2-f5ae48c1db8b'], // Element \"Zoa Living Room\"\n    },\n    room_by_pillar: { tech: 'office', beauty: 'living_room' },\n    duration: 30,                 // target episode length; the planner splits it into scenes\n    idea_source: 'linear',\n    linear_project: 'Zoa Pipeline',\n    linear_ready_labels: ['Zoa: Approved', 'Zoa: Prompt Drafted'],   // picked up for rendering\n    linear_skip_labels: ['needs-ness-input', 'Zoa: Storyboard Ready', 'Zoa: Generated', 'Zoa: Ready to Post', 'PAUSE-ALL'],\n    linear_publish_label: 'zoa:post',                                 // only Vanessa applies it; required to auto-publish\n    linear_done_label_id: '8e545659-26bb-466e-ad78-4fa77b7bf707',     // \"Zoa: Generated\", added when all scenes render\n    audio_refs: ['4cf3c422-c4fa-4c89-a80d-4b3baa2bb53e'],             // locked Zoa voice (from NES-497)\n    image_refs: [],                                                   // TODO: media ID of an approved Zoa reference image\n    premise: `Zoa Blake is a 20-year-old beauty and lifestyle creator who actually understands tech and AI. Warm, natural, girl-next-door with a cool tech edge. She never performs being AI or announces it; disclosure lives in the platform AI label. Content filters a real life: real routines, real products, honest education, no fake results.`,\n    characters: `Zoa Blake, a 20-year-old woman, deep brown skin with real skin texture and visible pores, soft oval face, warm dark brown eyes, natural lashes, relatively straight brows with a soft low arch sitting low and relaxed, natural nose, natural full lips, small beauty mark on her left cheek below the eye, rich brunette dark brown hair with subtle warm dimension worn down or in a low ponytail, no-makeup makeup with tinted moisturizer look, soft blush, lip gloss and mascara, small silver hoop earrings, average healthy believable build, photorealistic phone-camera realism.`,\n    pillars: [\n      { name: 'beauty', focus: 'Beauty and lifestyle: routine breakdowns, product reach-fors, label literacy.', wardrobe: 'soft neutrals, white tee, knit sweater or casual at-home set' },\n      { name: 'tech', focus: 'Tech and AI: app and AI-tool audits, prompt tricks.', wardrobe: 'black or charcoal top, minimal streetwear, headphones around neck or on desk' },\n    ],\n    visual_style: `Warm neutrals, beige walls, soft whites; black and charcoal for tech posts; one signature accent color in props. Natural window light at the vanity, soft lamp light at the desk, 2 to 3 light sources, plausible windows only. Phone-camera realism, slight handheld, vertical 9:16.`,\n    idea_rules: `Visual-led B-roll with Zoa voiceover narration and a text overlay hook. No sustained on-camera talking or lip-sync; a short spoken hook only where the episode calls for it. Avoid: fake results, pretending she used a product on her own skin, undisclosed ads, medical claims, real people. Say \"ya girl\", never \"AI girl\".`,\n    prompt_rules: `Set every scene in one of her rooms and name it in the prompt: her living room, her home office or her kitchen, in a Spanish-style flat in Los Feliz. Her skin is deep brown in every shot: never lighten or wash it out, light it warmly. No mirrors. No logos or readable brand names. No lip-sync or sustained talking to camera. Plausible windows only. Phone-camera realism with slight handheld movement. Leave clean space for a text overlay added in editing.`,\n    sound_style: `Warm young woman's voiceover, conversational bestie tone, natural pace, never robotic. Soft lo-fi or acoustic bed at low volume. Quiet natural room ambience.`,\n    hashtags: '#zoablake #beautytok #skincare #aitips',\n  },\n  {\n    key: 'puddles',\n    name: 'The Puddles',\n    active: true,\n    youtube_upload: false,        // no Puddles accounts connected yet; the credentials are Zoa's\n    tiktok_upload: false,\n    camera_style: 'classic_static',      // locked-off, morph centered\n    light_scheme: 'soft_cross',          // soft glossy studio light\n    color_grading: '',                   // candy colors come from the prompt and style\n    duration: 8,                  // one morph clip per episode\n    premise: `Original jelly puddle characters who pull themselves together, morph to explain trending topics and everyday concepts, then melt back down. Deadpan, sleepy, unbothered humor: a bored little king explaining the world while slowly melting under pressure.`,\n    characters: `Lead Puddle: a soft aqua turquoise glossy slightly translucent jelly character, deeper teal in the drips and puddle base, tall rounded rectangle body like a bar of soap or melting popsicle, head and body one block with the top sagging, bottom melting into about six drips with a central stem into an oval puddle base like a goblet, no legs, large round white eyes close together with heavy half-closed lids and small dark brown pupils looking sideways, thick dark brown arched brows, small round nose, flat downturned mouth, thin noodle arms with four-fingered hands, small orange crown with black ball tips tilted off-center on his head, red watch with white face on his left wrist, sleepy deadpan unbothered expression, glossy 3D render with soft studio lighting.`,\n    // Supporting cast (coral pink, lemon yellow, lavender puddles) is left out until\n    // their colors and accessories are confirmed. Add their descriptions here when ready.\n    visual_style: `Saturated candy colors on clean pastel or plain studio backgrounds, aqua turquoise lead always the color anchor. Soft glossy 3D studio light, wet specular highlights on jelly surfaces, gentle shadows. Locked-off or slow push-in camera, morph centered in frame with room to stretch and reshape.`,\n    idea_rules: `The morph is the signature: the body wobbles, stretches and reshapes into a costume, prop, archetype, chart or scene, holds the gag, then snaps or melts back. Recurring bits: checking his red watch while melting, crown slipping as he sags. Morph into archetypes (the influencer, the day trader, the tech CEO, the news anchor), never identifiable real people. No logos, no real news footage, no words put in real people's mouths.`,\n    prompt_rules: `Lead Puddle only, centered. Structure: pulled together, wobble and morph, hold the gag, melt or snap back. Wet squelch, wobble and drip sound effects on the morph. No real people, no logos, no on-screen text.`,\n    sound_style: `Deadpan dry voiceover, low energy, unbothered, comedic pauses while melting. Wet squelch, wobble and drip effects on every morph. Light playful music under the narration, never overpowering it.`,\n    hashtags: '#thepuddles #explained #jelly #morph',\n  },\n  // {\n  //   key: 'new_series', name: 'New Series', active: false,\n  //   youtube_upload: false, tiktok_upload: false, premise: '...', characters: '...',\n  //   visual_style: '...', idea_rules: '...', prompt_rules: '...',\n  //   sound_style: '...', hashtags: '#newseries',\n  // },\n];\n\n// ---------- below here is plumbing, no need to edit ----------\nconst day = Math.floor(Date.now() / 86400000);\nconst stamp = new Date().toISOString();\nconst configs = SERIES.filter(s => s.active).map(s => {\n  const cfg = { ...GLOBAL, ...s };\n  const p = cfg.pillars.length ? cfg.pillars[day % cfg.pillars.length] : null;\n  cfg.pillar = p ? p.name : '';\n  cfg.today_focus = p ? `${p.focus} Wardrobe: ${p.wardrobe}.` : 'Any episode that fits the series.';\n  return cfg;\n});\n\n// Resume mode: hand the configs to the resume branch, one item per sheet.\nconst first = $input.first();\nif (first && first.json && first.json.resume) {\n  const sheets = {};\n  for (const c of configs) {\n    const k = `${c.sheet_id}|${c.sheet_tab}`;\n    sheets[k] = sheets[k] || { resume: true, sheet_id: c.sheet_id, sheet_tab: c.sheet_tab, configs: {} };\n    sheets[k].configs[c.key] = c;\n  }\n  return Object.values(sheets).map(json => ({ json }));\n}\n\n// Normal mode. Linear series: one item that fetches approved issues.\n// Generated series: one new episode per videos_per_run.\nconst LINEAR_QUERY = `query Ideas($project: String!, $labels: [String!]) {\n  issues(first: 50, filter: { project: { name: { eq: $project } }, labels: { some: { name: { in: $labels } } }, state: { type: { nin: [\"completed\", \"canceled\"] } } }) {\n    nodes { id identifier title description url createdAt labels { nodes { id name } } }\n  }\n  paused: issues(first: 1, filter: { labels: { some: { name: { eq: \"PAUSE-ALL\" } } }, state: { type: { nin: [\"completed\", \"canceled\"] } } }) {\n    nodes { identifier }\n  }\n}`;\nconst out = [];\nfor (const c of configs) {\n  if (c.idea_source === 'linear') {\n    out.push({ json: { ...c, fetch_linear: true,\n      linear_body: JSON.stringify({ query: LINEAR_QUERY, variables: { project: c.linear_project, labels: c.linear_ready_labels } }) } });\n    continue;\n  }\n  for (let n = 0; n < c.videos_per_run; n++) {\n    out.push({ json: {\n      ...c,\n      id: `${c.key}-${stamp.replace(/[-:.TZ]/g, '').slice(0, 14)}-${n}`,\n      episode_id: `${c.key}-${stamp.replace(/[-:.TZ]/g, '').slice(0, 14)}-${n}`,\n      series: c.key,\n      stage: 'idea',\n      status: 'queued',\n      gen_attempts: 0,\n      render_checks: 0,\n      created_at: stamp,\n      updated_at: stamp,\n    } });\n  }\n}\nreturn out;\n"
       },
       "id": "0e554480-51c6-4a48-9d31-0c80a066185a",
       "name": "Series Config",
@@ -1108,7 +1108,7 @@
         "text": "=Series: {{ $json.name }}\nRecurring characters (copy word for word): {{ $json.characters }}\nVisual style: {{ $json.visual_style }}\nSeries prompt rules (must follow): {{ $json.prompt_rules }}\nSound style: {{ $json.sound_style }}\nDefault focus (the brief overrides it): {{ $json.today_focus }}\nRequired hashtags: {{ $json.hashtags }}\nTarget length: {{ $json.duration }} seconds. Max scene length: {{ $json.max_scene_seconds }} seconds. Aspect ratio {{ $json.aspect_ratio }}.\n\nEpisode brief:\n{{ $json.brief }}\n\nUse the Think tool once to plan and check your answer. After thinking, you MUST reply with the final JSON object as your message. Never end your turn with only a Think call or an empty reply.",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You turn an episode brief into a scene-by-scene render plan for a text-to-video model (Seedance via Higgsfield). The model renders each scene separately and only sees that scene's prompt, so every prompt must stand on its own.\n\nRules:\n- If the brief has a shot list, follow it exactly: same number of scenes, order, timings, actions and spoken lines. Otherwise split the target length into as few scenes as possible, each no longer than the max scene length.\n- duration_seconds is a whole number from 4 to the max scene length. Scene durations add up to the brief's stated length, or to the target length if the brief gives none.\n- Each prompt is plain prose of 150-300 words covering, in order: the recurring character description copied word for word; wardrobe, hair and makeup; setting and props; action as timed beats within the scene (times start at 0 for each scene); camera framing and movement; lighting and palette; sound, with every spoken line in double quotes, timed, at about 2.5 words per second.\n- Keep wardrobe, setting, lighting and framing identical across scenes unless the brief changes them. A scene that continues the previous one starts from the previous scene's final pose and framing.\n- Never put on-screen text, captions, logos, app UI, real people or brand names in a prompt. Text is added in editing.\n- If the brief and the series notes disagree, follow the brief, except for the character description and the series prompt rules, which always apply.\n- title: short working title. caption: the brief's caption if it has one, otherwise write one with the required hashtags plus 2 to 3 episode-specific ones.\n\nReturn a JSON object: {\"title\": \"...\", \"caption\": \"...\", \"scenes\": [{\"scene_number\": 1, \"duration_seconds\": 15, \"prompt\": \"...\"}]}\n\nYou may use the Think tool once, but your final message must always be the JSON object."
+          "systemMessage": "You turn an episode brief into a scene-by-scene render plan for a text-to-video model (Higgsfield Cinema Studio). The model renders each scene separately and only sees that scene's prompt, so every prompt must stand on its own.\n\nRules:\n- If the brief has a shot list, follow it exactly: same number of scenes, order, timings, actions and spoken lines. Otherwise split the target length into as few scenes as possible, each no longer than the max scene length.\n- duration_seconds is a whole number from 4 to the max scene length. Scene durations add up to the brief's stated length, or to the target length if the brief gives none.\n- Each prompt is plain prose of 150-300 words covering, in order: the recurring character description copied word for word; wardrobe, hair and makeup; setting and props; action as timed beats within the scene (times start at 0 for each scene); camera framing and movement; lighting and palette; sound, with every spoken line in double quotes, timed, at about 2.5 words per second.\n- Keep wardrobe, setting, lighting and framing identical across scenes unless the brief changes them. A scene that continues the previous one starts from the previous scene's final pose and framing.\n- Never put on-screen text, captions, logos, app UI, real people or brand names in a prompt. Text is added in editing.\n- If the brief and the series notes disagree, follow the brief, except for the character description and the series prompt rules, which always apply.\n- title: short working title. caption: the brief's caption if it has one, otherwise write one with the required hashtags plus 2 to 3 episode-specific ones.\n\nReturn a JSON object: {\"title\": \"...\", \"caption\": \"...\", \"scenes\": [{\"scene_number\": 1, \"duration_seconds\": 15, \"prompt\": \"...\"}]}\n\nYou may use the Think tool once, but your final message must always be the JSON object."
         }
       },
       "id": "3fce1c94-1fb8-4511-adc1-be724f9b921f",
@@ -1519,7 +1519,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Entry to rendering: first try, resume, or a conditional retry.\nconst c = $input.first().json;\nif (!('key' in c)) throw new Error('Render Queue got no scene context');\nif (!c.final_prompt) throw new Error('No final_prompt to render');\nconst params = {\n  prompt: c.final_prompt,\n  model: c.model,\n  aspect_ratio: c.aspect_ratio,\n  duration: Number(c.scene_duration || c.duration),\n  count: 1,\n  use_unlim: false, // must be explicit, or Higgsfield may ask instead of generating\n};\nconst medias = [\n  ...(c.image_refs || []).map(value => ({ value, role: 'image_references' })),\n  ...(c.audio_refs || []).map(value => ({ value, role: 'audio_references' })),\n];\nif (medias.length) { params.medias = medias; params.mode = 'omni_reference'; } // Seedance (model 'auto')\nreturn [{ json: { ...c, stage: 'generate', gen_attempts: (Number(c.gen_attempts) || 0) + 1, higgsfield_params: params } }];\n"
+        "jsCode": "// Entry to rendering: first try, resume, or a conditional retry.\nconst c = $input.first().json;\nif (!('key' in c)) throw new Error('Render Queue got no scene context');\nif (!c.final_prompt) throw new Error('No final_prompt to render');\nconst attempt = (Number(c.gen_attempts) || 0) + 1;\n// First try uses `model`; a re-submit after a failed render uses `fallback_model`.\nconst model = attempt > 1 && c.fallback_model ? c.fallback_model : c.model;\nif (!model || model === 'auto' || /seedance/i.test(model)) {\n  throw new Error(`Model \"${model}\" is not allowed: set model to cinematic_studio_video_3_5, cinematic_studio_3_0 or flux_3_video`);\n}\nlet duration = Number(c.scene_duration || c.duration);\nconst params = {\n  prompt: c.final_prompt,\n  model,\n  aspect_ratio: c.aspect_ratio,\n  count: 1,\n  use_unlim: false, // must be explicit, or Higgsfield may ask instead of generating\n};\nif (c.resolution) params.resolution = c.resolution;\nconst images = c.image_refs || [];\nconst audio = c.audio_refs || [];\nconst notes = [];\nif (model === 'cinematic_studio_3_0') {\n  // Takes no character or voice references: only the prompt keeps her consistent.\n  params.generate_audio = true; // off by default on this model\n  if (images.length || audio.length) notes.push('cinematic_studio_3_0 takes no image or voice references; sent the prompt only');\n} else if (model === 'cinematic_studio_video_3_5') {\n  params.generate_audio = true;\n  params.prompt_language = 'en'; // the model defaults to Chinese\n  const medias = [\n    ...images.map(value => ({ value, role: 'image_references' })),\n    ...audio.map(value => ({ value, role: 'audio_references' })),\n  ];\n  // Environment: the room the prompt names, else the pillar's default room.\n  const rooms = c.rooms || {};\n  const p = String(c.final_prompt).toLowerCase();\n  const room = /kitchen/.test(p) ? 'kitchen' : /office|desk/.test(p) ? 'office' : /living room|sofa|couch/.test(p) ? 'living_room' : (c.room_by_pillar || {})[c.pillar];\n  const roomRefs = (rooms[room] || []).filter(v => !images.includes(v));\n  medias.splice(images.length, 0, ...roomRefs.map(value => ({ value, role: 'image_references' })));\n  if (medias.length > 15) throw new Error(`Too many references (${medias.length}); Cinema Studio 3.5 takes 15`);\n  if (medias.length) params.medias = medias;\n  if (room) notes.push(`room: ${room}`);\n  // Look.\n  if (c.camera_style) params.camera_style = c.camera_style;\n  if (c.light_scheme) params.light_scheme = c.light_scheme;\n  if (c.color_grading) params.color_grading = c.color_grading;\n  const style = String(c.style_prompt || c.visual_style || '').slice(0, 2000);\n  if (style) params.style_prompt = style;\n} else if (model === 'flux_3_video') {\n  duration = Math.max(5, duration); // 5-20 s on this model\n  if (images.length || audio.length) notes.push('flux_3_video takes no character or voice references; sent the prompt only');\n}\nparams.duration = duration;\nreturn [{ json: { ...c, stage: 'generate', gen_attempts: attempt, render_model: model, render_notes: notes.join('; '), higgsfield_params: params } }];\n"
       },
       "id": "89662971-b3d1-4c7e-b669-283952c14f23",
       "name": "Render Queue",
@@ -2850,46 +2850,6 @@
     },
     {
       "parameters": {
-        "resource": "media",
-        "mediaUrl": "={{ $json.video_url }}"
-      },
-      "id": "2f424c24-3be8-456c-9cb7-1fa308e0c4af",
-      "name": "Upload Video to Blotato",
-      "type": "@blotato/n8n-nodes-blotato.blotato",
-      "typeVersion": 2,
-      "position": [
-        2940,
-        1500
-      ],
-      "onError": "continueErrorOutput",
-      "retryOnFail": true,
-      "maxTries": 2,
-      "waitBetweenTries": 10000
-    },
-    {
-      "parameters": {
-        "platform": "tiktok",
-        "accountId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Episode Check').first().json.tiktok_account_id }}"
-        },
-        "postContentText": "={{ $('Episode Check').first().json.caption }}",
-        "postContentMediaUrls": "={{ $json.url }}",
-        "options": {}
-      },
-      "id": "f27bcfa6-f0e2-4d24-8a95-7acd867e03f5",
-      "name": "Post to TikTok",
-      "type": "@blotato/n8n-nodes-blotato.blotato",
-      "typeVersion": 2,
-      "position": [
-        3160,
-        1500
-      ],
-      "onError": "continueErrorOutput"
-    },
-    {
-      "parameters": {
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
@@ -2910,9 +2870,9 @@
             "status": "published",
             "stage": "done",
             "updated_at": "={{ $now.toISO() }}",
-            "error": "",
+            "error": "={{ $('YouTube Check Channel').isExecuted ? $('YouTube Check Channel').first().json.publish_notes : $('Publish Prep').first().json.publish_notes }}",
             "video_url": "={{ $('Episode Check').first().json.video_url }}",
-            "post_id": "={{ $json.postSubmissionId || $json.submissionId || $json.postId || '' }}"
+            "post_id": "={{ [ $('YouTube Check Channel').isExecuted ? 'yt:' + $('YouTube Check Channel').first().json.youtube_id : '', $('TikTok Start Upload').isExecuted ? 'tt:' + $('TikTok Start Upload').first().json.data.publish_id : '' ].filter(Boolean).join(' ') }}"
           },
           "matchingColumns": [
             "id"
@@ -3149,8 +3109,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        3380,
-        1500
+        5800,
+        1440
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -3164,7 +3124,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Turn any error output into a 'failed' row that says where and why.\nconst j = $input.first().json;\nconst from = $prevNode.name;\nconst CTX = {\n  'Generate Episode Idea': ['Episode Trigger', 'idea'],\n  'Build Episode Row': ['Episode Trigger', 'idea'],\n  'Plan Stage': ['Episode Trigger', 'plan'],\n  'Plan Scenes': ['Plan Stage', 'plan'],\n  'Build Scene Rows': ['Plan Stage', 'plan'],\n  'Render Queue': ['Episode Trigger', 'generate'],\n  'Generate Higgsfield Video': ['Render Queue', 'generate'],\n  'Extract Job ID': ['Render Queue', 'generate'],\n  'Render Stage': ['Episode Trigger', 'render'],\n  'Check Render Status': ['Render Stage', 'render'],\n  'Parse Render Status': ['Render Stage', 'render'],\n  'Render Result': [null, 'render'],\n  'Finish Stage': ['Episode Trigger', 'finish'],\n  'Episode Check': ['Finish Stage', 'finish'],\n  'Upload Video to Blotato': ['Episode Check', 'publish'],\n  'Post to TikTok': ['Episode Check', 'publish'],\n};\nconst [ctxNode, stage] = CTX[from] || [null, 'idea'];\nlet ctx = ('key' in j) ? j : null;\nif (!ctx && ctxNode) { try { ctx = $(ctxNode).first().json; } catch (e) {} }\nif (!ctx) ctx = $('Episode Trigger').first().json;\nlet err = j.error;\nif (err && typeof err === 'object') err = err.message || JSON.stringify(err);\nif (!err) err = j.message || 'Unknown error';\n// Publishing failures belong to the episode row, not the scene row.\nif (stage === 'publish' && ctx.episode_id) ctx = { ...ctx, id: ctx.episode_id };\nreturn [{ json: {\n  ...ctx,\n  stage: ('key' in j) && j.stage ? j.stage : stage,\n  status: 'failed',\n  error: `[${from}] ${String(err).slice(0, 500)}`,\n  updated_at: new Date().toISOString(),\n} }];\n"
+        "jsCode": "// Turn any error output into a 'failed' row that says where and why.\nconst j = $input.first().json;\nconst from = $prevNode.name;\nconst CTX = {\n  'Generate Episode Idea': ['Episode Trigger', 'idea'],\n  'Build Episode Row': ['Episode Trigger', 'idea'],\n  'Plan Stage': ['Episode Trigger', 'plan'],\n  'Plan Scenes': ['Plan Stage', 'plan'],\n  'Build Scene Rows': ['Plan Stage', 'plan'],\n  'Render Queue': ['Episode Trigger', 'generate'],\n  'Generate Higgsfield Video': ['Render Queue', 'generate'],\n  'Extract Job ID': ['Render Queue', 'generate'],\n  'Render Stage': ['Episode Trigger', 'render'],\n  'Check Render Status': ['Render Stage', 'render'],\n  'Parse Render Status': ['Render Stage', 'render'],\n  'Render Result': [null, 'render'],\n  'Finish Stage': ['Episode Trigger', 'finish'],\n  'Episode Check': ['Finish Stage', 'finish'],\n  'Publish Prep': ['Episode Check', 'publish'],\n  'YouTube Start Upload': ['Episode Check', 'publish'],\n  'Download Video for YouTube': ['Episode Check', 'publish'],\n  'YouTube Upload File': ['Episode Check', 'publish'],\n  'YouTube Check Channel': ['Episode Check', 'publish'],\n  'TikTok Video Size': ['Episode Check', 'publish'],\n  'TikTok Token': ['Episode Check', 'publish'],\n  'TikTok Init Body': ['Episode Check', 'publish'],\n  'TikTok Start Upload': ['Episode Check', 'publish'],\n  'Download Video for TikTok': ['Episode Check', 'publish'],\n  'TikTok Upload File': ['Episode Check', 'publish'],\n};\nconst [ctxNode, stage] = CTX[from] || [null, 'idea'];\nlet ctx = ('key' in j) ? j : null;\nif (!ctx && ctxNode) { try { ctx = $(ctxNode).first().json; } catch (e) {} }\nif (!ctx) ctx = $('Episode Trigger').first().json;\nlet err = j.error;\nif (err && typeof err === 'object') err = err.message || JSON.stringify(err);\nif (!err) err = j.message || 'Unknown error';\n// Publishing failures belong to the episode row, not the scene row.\nif (stage === 'publish' && ctx.episode_id) ctx = { ...ctx, id: ctx.episode_id };\nreturn [{ json: {\n  ...ctx,\n  stage: ('key' in j) && j.stage ? j.stage : stage,\n  status: 'failed',\n  error: `[${from}] ${String(err).slice(0, 500)}`,\n  updated_at: new Date().toISOString(),\n} }];\n"
       },
       "id": "eb2fd22a-ea1f-4131-8561-cc7a1950d3d0",
       "name": "Describe Failure",
@@ -3454,7 +3414,7 @@
     },
     {
       "parameters": {
-        "content": "## Multi-series video pipeline\n**Save the workflow before the first run.** It calls itself: one execution per episode, then one per scene.\n\n### Where ideas come from\n- `idea_source: 'linear'` (Zoa): each day, picks the oldest open issues in `linear_project` that have a `linear_ready_labels` label and none of `linear_skip_labels`, not already in the sheet. Any open `PAUSE-ALL` issue stops new pickups.\n- `idea_source: 'generate'` (Puddles): **Generate Episode Idea** writes one.\n\n### Scenes\n**Plan Scenes** (Claude) turns the brief (Linear description or generated idea) into scenes of at most `max_scene_seconds`, following the brief's shot list when it has one. Each scene renders as its own row. Rows of one episode share `episode_id`; `scene_number` orders them (0 = the episode row).\n\nWhen every scene is rendered: the Linear issue gets a comment with the scene links and the `Zoa: Generated` label, and the episode row (scene 0) goes to `ready for review`. Single-clip episodes can auto-publish (`auto_publish: true`, plus `zoa:post` on the issue for Linear series). Multi-scene episodes are never auto-posted: they need stitching and captions first.\n\n### Sheet tab `videos`, row 1 headers\n`id, episode_id, scene_number, scene_count, series, pillar, status, stage, title, caption, brief, final_prompt, scene_duration, job_id, gen_attempts, video_url, post_id, linear_issue, linear_url, error, created_at, updated_at`\n\n### Statuses\nEpisode row: queued -> idea ready -> planned -> ready for review / published\nScene rows: prompt ready -> rendering -> rendered\n`failed`: `error` starts with the node that failed; `stage` is where it stopped.\n\n### Retries and resume\n- Claude steps 3 tries; status checks 3; failed renders re-submitted up to `max_generate_attempts` (not nsfw / ip blocks). Submitting and posting never auto-retry.\n- Hourly: rows with no update for `resume_after_minutes` continue from their `stage`.\n- Manual: set `status` to `retry` (optionally change `stage`) and click **Resume Now**.\n\n### One-time setup\nCredentials: Claude x3, Google Sheets, Higgsfield x2, Blotato x2, and a **Linear API** credential on both Linear HTTP nodes. Open both Higgsfield nodes once. Add `image_refs` for Zoa when you have an approved reference image media ID.\n",
+        "content": "## Multi-series video pipeline\n**Save the workflow before the first run.** It calls itself: one execution per episode, then one per scene.\n\n### Where ideas come from\n- `idea_source: 'linear'` (Zoa): each day, picks the oldest open issues in `linear_project` that have a `linear_ready_labels` label and none of `linear_skip_labels`, not already in the sheet. Any open `PAUSE-ALL` issue stops new pickups.\n- `idea_source: 'generate'` (Puddles): **Generate Episode Idea** writes one.\n\n### Scenes\n**Plan Scenes** (Claude) turns the brief (Linear description or generated idea) into scenes of at most `max_scene_seconds`, following the brief's shot list when it has one. Each scene renders as its own row. Rows of one episode share `episode_id`; `scene_number` orders them (0 = the episode row).\n\nWhen every scene is rendered: the Linear issue gets a comment with the scene links and the `Zoa: Generated` label, and the episode row (scene 0) goes to `ready for review`. Single-clip episodes can auto-publish (`auto_publish: true`, plus `zoa:post` on the issue for Linear series). Multi-scene episodes are never auto-posted: they need stitching and captions first.\n\n### Sheet tab `videos`, row 1 headers\n`id, episode_id, scene_number, scene_count, series, pillar, status, stage, title, caption, brief, final_prompt, scene_duration, job_id, gen_attempts, video_url, post_id, linear_issue, linear_url, error, created_at, updated_at`\n\n### Statuses\nEpisode row: queued -> idea ready -> planned -> ready for review / published\nScene rows: prompt ready -> rendering -> rendered\n`failed`: `error` starts with the node that failed; `stage` is where it stopped.\n\n### Retries and resume\n- Claude steps 3 tries; status checks 3; failed renders re-submitted up to `max_generate_attempts` (not nsfw / ip blocks). Submitting and posting never auto-retry.\n- Hourly: rows with no update for `resume_after_minutes` continue from their `stage`.\n- Manual: set `status` to `retry` (optionally change `stage`) and click **Resume Now**.\n\n### One-time setup\nCredentials: Claude x3, Google Sheets, Higgsfield x2, a **Linear API** credential on both Linear HTTP nodes, a **Google OAuth2** credential (generic OAuth2, scope `https://www.googleapis.com/auth/youtube.upload` only) on both YouTube upload nodes, and a **Custom Auth** credential on **TikTok Token** holding `{\"body\": {\"client_key\": \"...\", \"client_secret\": \"...\", \"refresh_token\": \"...\"}}`.\n\nPublishing: YouTube uploads stay private, and the first one pauses YouTube until `youtube_channel_id` is set to the channel it landed on. TikTok `tiktok_mode: 'draft'` sends the clip to the TikTok inbox; `'direct'` posts it (SELF_ONLY until the TikTok app passes audit). Open both Higgsfield nodes once. Add `image_refs` for Zoa when you have an approved reference image media ID.\n",
         "width": 600,
         "height": 2200,
         "color": 4
@@ -3499,6 +3459,364 @@
         620,
         700
       ]
+    },
+    {
+      "id": "7d0c787c-2821-48b0-97c8-8c524315e9d9",
+      "name": "Publish Prep",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2940,
+        1440
+      ],
+      "parameters": {
+        "jsCode": "// Decide where this episode goes. YouTube stays private, and pauses after the\n// first upload, until youtube_channel_id is set to the channel that upload landed on.\nconst c = $('Episode Check').first().json;\nconst sd = $getWorkflowStaticData('global');\nconst pending = sd.youtube_unconfirmed_channel || '';\nlet youtube = c.youtube_upload === true;\nconst notes = [];\nif (youtube && !c.youtube_channel_id && pending) {\n  youtube = false;\n  notes.push(`YouTube paused: confirm channel ${pending} (${sd.youtube_unconfirmed_title || 'unknown title'}) and set youtube_channel_id`);\n}\nconst tiktok = c.tiktok_upload === true;\nif (!youtube && !tiktok) throw new Error(notes[0] || 'Auto-publish is on but youtube_upload and tiktok_upload are both off');\nconst caption = String(c.caption || '');\nconst tags = (caption.match(/#[\\p{L}\\p{N}_]+/gu) || []).map(t => t.slice(1));\nlet title = String(c.title || caption.replace(/#[\\p{L}\\p{N}_]+/gu, '') || c.name).trim();\ntitle = (title.length > 90 ? title.slice(0, 89) + '…' : title) + ' #Shorts';\nreturn [{ json: {\n  ...c,\n  do_youtube: youtube,\n  do_tiktok: tiktok,\n  publish_notes: notes.join('; '),\n  youtube_body: {\n    snippet: { title, description: caption, tags, categoryId: '22' },\n    status: {\n      privacyStatus: c.youtube_channel_id ? (c.youtube_privacy || 'private') : 'private',\n      selfDeclaredMadeForKids: false,\n      containsSyntheticMedia: true, // YouTube \"altered or synthetic content\" disclosure\n    },\n  },\n} }];\n"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "8b29446a-0f83-4afe-810b-ddfb73433c29",
+      "name": "YouTube?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3160,
+        1440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6bc2a776-584b-4ca1-be09-b48c7bb3a33b",
+              "leftValue": "={{ $json.do_youtube }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "383fb3b4-d775-4dd6-9d2e-f52aa354a57d",
+      "name": "YouTube Start Upload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3380,
+        1280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Upload-Content-Type",
+              "value": "video/mp4"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Publish Prep').first().json.youtube_body) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "2beec5d4-709c-4c13-8164-cd269cf1d7d9",
+      "name": "Download Video for YouTube",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3600,
+        1280
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Publish Prep').first().json.video_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "b966ea31-cdb6-4fb8-b508-1caf5cec4394",
+      "name": "YouTube Upload File",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3820,
+        1280
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('YouTube Start Upload').first().json.headers.location }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "video/mp4"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "0041eee2-9dad-4d71-85a1-0375ecdbf626",
+      "name": "YouTube Check Channel",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4040,
+        1280
+      ],
+      "parameters": {
+        "jsCode": "// Record which channel the upload landed on. Until youtube_channel_id is set,\n// the first upload is kept private and later YouTube uploads pause (see Publish Prep).\nconst p = $('Publish Prep').first().json;\nconst v = $input.first().json;\nconst channelId = v.snippet && v.snippet.channelId;\nif (!v.id || !channelId) throw new Error('YouTube upload returned no video id or channel');\nconst sd = $getWorkflowStaticData('global');\nlet note = '';\nif (p.youtube_channel_id) {\n  if (channelId !== p.youtube_channel_id) throw new Error(`Uploaded private video ${v.id} to channel ${channelId}, expected ${p.youtube_channel_id}`);\n} else {\n  sd.youtube_unconfirmed_channel = channelId;\n  sd.youtube_unconfirmed_title = v.snippet.channelTitle || '';\n  note = `YouTube: first private upload landed on \"${v.snippet.channelTitle}\" (${channelId}). Confirm, then set youtube_channel_id.`;\n}\nreturn [{ json: { ...p, youtube_id: v.id, youtube_channel: channelId,\n  publish_notes: [p.publish_notes, note].filter(Boolean).join('; ') } }];\n"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "19ae09ac-c438-4277-87ef-edb2de3a459f",
+      "name": "TikTok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4260,
+        1440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "53f90ae1-dbcc-48e9-8aa0-6b7ad73ce210",
+              "leftValue": "={{ $('Publish Prep').first().json.do_tiktok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0b18dacf-6c1e-47b7-8030-1c56a7923566",
+      "name": "TikTok Video Size",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4480,
+        1280
+      ],
+      "parameters": {
+        "method": "HEAD",
+        "url": "={{ $('Publish Prep').first().json.video_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "94fa8547-1b59-4a7e-9789-2455c59b9d52",
+      "name": "TikTok Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4700,
+        1280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://open.tiktokapis.com/v2/oauth/token/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "refresh_token"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "6ab9de6b-cbc5-40cd-b78d-e1f661e82199",
+      "name": "TikTok Init Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4920,
+        1280
+      ],
+      "parameters": {
+        "jsCode": "// TikTok wants the exact byte size up front; the clip goes up as one chunk.\nconst p = $('Publish Prep').first().json;\nconst tok = $input.first().json;\nif (!tok.access_token) throw new Error(`TikTok token refresh failed: ${tok.error_description || tok.error || JSON.stringify(tok).slice(0, 200)}`);\nconst size = Number($('TikTok Video Size').first().json.headers['content-length']);\nif (!size) throw new Error('Could not read the video size (no content-length)');\nif (size > 64 * 1024 * 1024) throw new Error(`Video is ${size} bytes; single-chunk upload supports up to 64 MB`);\nconst body = { source_info: { source: 'FILE_UPLOAD', video_size: size, chunk_size: size, total_chunk_count: 1 } };\nlet url = 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/';\nif (p.tiktok_mode === 'direct') {\n  url = 'https://open.tiktokapis.com/v2/post/publish/video/init/';\n  body.post_info = {\n    title: String(p.caption || '').slice(0, 2200),\n    privacy_level: p.tiktok_privacy || 'SELF_ONLY',\n    disable_comment: false, disable_duet: false, disable_stitch: false,\n    is_aigc: true, // TikTok AI-generated label\n    brand_content_toggle: false, brand_organic_toggle: false,\n  };\n}\nreturn [{ json: { init_url: url, init_body: body, size, access_token: tok.access_token } }];\n"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "41889420-00b3-483e-a517-739e8e61c47c",
+      "name": "TikTok Start Upload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5140,
+        1280
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.init_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=UTF-8"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.init_body) }}",
+        "options": {}
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "34b64149-d4ce-400b-bcef-d055ef4c9a61",
+      "name": "Download Video for TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5360,
+        1280
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Publish Prep').first().json.video_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "8d9356aa-d15f-4a54-ade8-2725a32898af",
+      "name": "TikTok Upload File",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5580,
+        1280
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('TikTok Start Upload').first().json.data.upload_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "video/mp4"
+            },
+            {
+              "name": "Content-Range",
+              "value": "=bytes 0-{{ $('TikTok Init Body').first().json.size - 1 }}/{{ $('TikTok Init Body').first().json.size }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
     }
   ],
   "pinData": {},
@@ -4168,7 +4486,7 @@
       "main": [
         [
           {
-            "node": "Upload Video to Blotato",
+            "node": "Publish Prep",
             "type": "main",
             "index": 0
           }
@@ -4182,11 +4500,22 @@
         ]
       ]
     },
-    "Upload Video to Blotato": {
+    "Describe Failure": {
       "main": [
         [
           {
-            "node": "Post to TikTok",
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Prep": {
+      "main": [
+        [
+          {
+            "node": "YouTube?",
             "type": "main",
             "index": 0
           }
@@ -4200,7 +4529,205 @@
         ]
       ]
     },
-    "Post to TikTok": {
+    "YouTube?": {
+      "main": [
+        [
+          {
+            "node": "YouTube Start Upload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "TikTok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Start Upload": {
+      "main": [
+        [
+          {
+            "node": "Download Video for YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video for YouTube": {
+      "main": [
+        [
+          {
+            "node": "YouTube Upload File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Upload File": {
+      "main": [
+        [
+          {
+            "node": "YouTube Check Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube Check Channel": {
+      "main": [
+        [
+          {
+            "node": "TikTok?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TikTok?": {
+      "main": [
+        [
+          {
+            "node": "TikTok Video Size",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Published",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TikTok Video Size": {
+      "main": [
+        [
+          {
+            "node": "TikTok Token",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TikTok Token": {
+      "main": [
+        [
+          {
+            "node": "TikTok Init Body",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TikTok Init Body": {
+      "main": [
+        [
+          {
+            "node": "TikTok Start Upload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TikTok Start Upload": {
+      "main": [
+        [
+          {
+            "node": "Download Video for TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video for TikTok": {
+      "main": [
+        [
+          {
+            "node": "TikTok Upload File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TikTok Upload File": {
       "main": [
         [
           {
@@ -4212,17 +4739,6 @@
         [
           {
             "node": "Describe Failure",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Describe Failure": {
-      "main": [
-        [
-          {
-            "node": "Mark Failed",
             "type": "main",
             "index": 0
           }
