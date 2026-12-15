@@ -1,0 +1,15 @@
+*
+!.gitignore
+!Makefile
+!README.md
+!compose.yml
+!searxng-settings.yml
+!.env.example
+!scripts/
+!scripts/stack.py
+!scripts/crypt.js
+!backups/
+!backups/.gitkeep
+!workflows/
+!workflows/.gitkeep
+!workflows/structure.json
